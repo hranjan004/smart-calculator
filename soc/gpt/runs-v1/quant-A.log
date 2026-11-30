@@ -1,0 +1,3 @@
+{"float_teacher_forced_wrong": 0, "int8_exhaustive_correct": 140543, "cases": 140544, "s_attn": [3, 4], "s_gelu": [4, 5]} 
+per op {'+': 0, '-': 0, '*': 1, '<': 0, '>': 0, 'E': 0, 'O': 0, 'P': 0, 'L': 0, 'U': 0} 
+export bytes ~ 79552

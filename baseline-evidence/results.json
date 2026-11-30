@@ -1,0 +1,518 @@
+{
+  "provenance": "Icarus RTL simulation; not physical hardware",
+  "seed": 142,
+  "variants": [
+    {
+      "lanes": 1,
+      "oracle_cases": 40,
+      "dot_256_cycles": 259,
+      "soc_cycles": 112977,
+      "firmware_workloads": [
+        {
+          "case": 0,
+          "length": 1,
+          "result": -5324,
+          "kernel_cycles": 4,
+          "load_and_config_cycles": 93,
+          "launch_and_poll_cycles": 36
+        },
+        {
+          "case": 1,
+          "length": 2,
+          "result": 6750,
+          "kernel_cycles": 5,
+          "load_and_config_cycles": 153,
+          "launch_and_poll_cycles": 62
+        },
+        {
+          "case": 2,
+          "length": 7,
+          "result": 18223,
+          "kernel_cycles": 10,
+          "load_and_config_cycles": 453,
+          "launch_and_poll_cycles": 62
+        },
+        {
+          "case": 3,
+          "length": 8,
+          "result": -5582,
+          "kernel_cycles": 11,
+          "load_and_config_cycles": 513,
+          "launch_and_poll_cycles": 62
+        },
+        {
+          "case": 4,
+          "length": 9,
+          "result": -4034,
+          "kernel_cycles": 12,
+          "load_and_config_cycles": 573,
+          "launch_and_poll_cycles": 62
+        },
+        {
+          "case": 5,
+          "length": 15,
+          "result": -28766,
+          "kernel_cycles": 18,
+          "load_and_config_cycles": 933,
+          "launch_and_poll_cycles": 62
+        },
+        {
+          "case": 6,
+          "length": 31,
+          "result": 30849,
+          "kernel_cycles": 34,
+          "load_and_config_cycles": 1893,
+          "launch_and_poll_cycles": 88
+        },
+        {
+          "case": 7,
+          "length": 64,
+          "result": 22980,
+          "kernel_cycles": 67,
+          "load_and_config_cycles": 3873,
+          "launch_and_poll_cycles": 114
+        },
+        {
+          "case": 8,
+          "length": 127,
+          "result": -45492,
+          "kernel_cycles": 130,
+          "load_and_config_cycles": 7653,
+          "launch_and_poll_cycles": 166
+        },
+        {
+          "case": 9,
+          "length": 255,
+          "result": -18138,
+          "kernel_cycles": 258,
+          "load_and_config_cycles": 15333,
+          "launch_and_poll_cycles": 296
+        },
+        {
+          "case": 10,
+          "length": 256,
+          "result": 41459,
+          "kernel_cycles": 259,
+          "load_and_config_cycles": 15393,
+          "launch_and_poll_cycles": 296
+        },
+        {
+          "case": 11,
+          "length": 256,
+          "result": 4194304,
+          "kernel_cycles": 259,
+          "load_and_config_cycles": 15393,
+          "launch_and_poll_cycles": 296
+        },
+        {
+          "case": 12,
+          "length": 256,
+          "result": -4161536,
+          "kernel_cycles": 259,
+          "load_and_config_cycles": 15393,
+          "launch_and_poll_cycles": 296
+        },
+        {
+          "case": 13,
+          "length": 256,
+          "result": 4129024,
+          "kernel_cycles": 259,
+          "load_and_config_cycles": 15393,
+          "launch_and_poll_cycles": 296
+        },
+        {
+          "case": 14,
+          "length": 256,
+          "result": 0,
+          "kernel_cycles": 259,
+          "load_and_config_cycles": 15393,
+          "launch_and_poll_cycles": 296
+        }
+      ]
+    },
+    {
+      "lanes": 2,
+      "oracle_cases": 40,
+      "dot_256_cycles": 131,
+      "soc_cycles": 112067,
+      "firmware_workloads": [
+        {
+          "case": 0,
+          "length": 1,
+          "result": -5324,
+          "kernel_cycles": 4,
+          "load_and_config_cycles": 93,
+          "launch_and_poll_cycles": 36
+        },
+        {
+          "case": 1,
+          "length": 2,
+          "result": 6750,
+          "kernel_cycles": 4,
+          "load_and_config_cycles": 153,
+          "launch_and_poll_cycles": 36
+        },
+        {
+          "case": 2,
+          "length": 7,
+          "result": 18223,
+          "kernel_cycles": 7,
+          "load_and_config_cycles": 453,
+          "launch_and_poll_cycles": 62
+        },
+        {
+          "case": 3,
+          "length": 8,
+          "result": -5582,
+          "kernel_cycles": 7,
+          "load_and_config_cycles": 513,
+          "launch_and_poll_cycles": 62
+        },
+        {
+          "case": 4,
+          "length": 9,
+          "result": -4034,
+          "kernel_cycles": 8,
+          "load_and_config_cycles": 573,
+          "launch_and_poll_cycles": 62
+        },
+        {
+          "case": 5,
+          "length": 15,
+          "result": -28766,
+          "kernel_cycles": 11,
+          "load_and_config_cycles": 933,
+          "launch_and_poll_cycles": 62
+        },
+        {
+          "case": 6,
+          "length": 31,
+          "result": 30849,
+          "kernel_cycles": 19,
+          "load_and_config_cycles": 1893,
+          "launch_and_poll_cycles": 62
+        },
+        {
+          "case": 7,
+          "length": 64,
+          "result": 22980,
+          "kernel_cycles": 35,
+          "load_and_config_cycles": 3873,
+          "launch_and_poll_cycles": 88
+        },
+        {
+          "case": 8,
+          "length": 127,
+          "result": -45492,
+          "kernel_cycles": 67,
+          "load_and_config_cycles": 7653,
+          "launch_and_poll_cycles": 114
+        },
+        {
+          "case": 9,
+          "length": 255,
+          "result": -18138,
+          "kernel_cycles": 131,
+          "load_and_config_cycles": 15333,
+          "launch_and_poll_cycles": 166
+        },
+        {
+          "case": 10,
+          "length": 256,
+          "result": 41459,
+          "kernel_cycles": 131,
+          "load_and_config_cycles": 15393,
+          "launch_and_poll_cycles": 166
+        },
+        {
+          "case": 11,
+          "length": 256,
+          "result": 4194304,
+          "kernel_cycles": 131,
+          "load_and_config_cycles": 15393,
+          "launch_and_poll_cycles": 166
+        },
+        {
+          "case": 12,
+          "length": 256,
+          "result": -4161536,
+          "kernel_cycles": 131,
+          "load_and_config_cycles": 15393,
+          "launch_and_poll_cycles": 166
+        },
+        {
+          "case": 13,
+          "length": 256,
+          "result": 4129024,
+          "kernel_cycles": 131,
+          "load_and_config_cycles": 15393,
+          "launch_and_poll_cycles": 166
+        },
+        {
+          "case": 14,
+          "length": 256,
+          "result": 0,
+          "kernel_cycles": 131,
+          "load_and_config_cycles": 15393,
+          "launch_and_poll_cycles": 166
+        }
+      ]
+    },
+    {
+      "lanes": 4,
+      "oracle_cases": 40,
+      "dot_256_cycles": 67,
+      "soc_cycles": 111703,
+      "firmware_workloads": [
+        {
+          "case": 0,
+          "length": 1,
+          "result": -5324,
+          "kernel_cycles": 4,
+          "load_and_config_cycles": 93,
+          "launch_and_poll_cycles": 36
+        },
+        {
+          "case": 1,
+          "length": 2,
+          "result": 6750,
+          "kernel_cycles": 4,
+          "load_and_config_cycles": 153,
+          "launch_and_poll_cycles": 36
+        },
+        {
+          "case": 2,
+          "length": 7,
+          "result": 18223,
+          "kernel_cycles": 5,
+          "load_and_config_cycles": 453,
+          "launch_and_poll_cycles": 62
+        },
+        {
+          "case": 3,
+          "length": 8,
+          "result": -5582,
+          "kernel_cycles": 5,
+          "load_and_config_cycles": 513,
+          "launch_and_poll_cycles": 62
+        },
+        {
+          "case": 4,
+          "length": 9,
+          "result": -4034,
+          "kernel_cycles": 6,
+          "load_and_config_cycles": 573,
+          "launch_and_poll_cycles": 62
+        },
+        {
+          "case": 5,
+          "length": 15,
+          "result": -28766,
+          "kernel_cycles": 7,
+          "load_and_config_cycles": 933,
+          "launch_and_poll_cycles": 62
+        },
+        {
+          "case": 6,
+          "length": 31,
+          "result": 30849,
+          "kernel_cycles": 11,
+          "load_and_config_cycles": 1893,
+          "launch_and_poll_cycles": 62
+        },
+        {
+          "case": 7,
+          "length": 64,
+          "result": 22980,
+          "kernel_cycles": 19,
+          "load_and_config_cycles": 3873,
+          "launch_and_poll_cycles": 62
+        },
+        {
+          "case": 8,
+          "length": 127,
+          "result": -45492,
+          "kernel_cycles": 35,
+          "load_and_config_cycles": 7653,
+          "launch_and_poll_cycles": 88
+        },
+        {
+          "case": 9,
+          "length": 255,
+          "result": -18138,
+          "kernel_cycles": 67,
+          "load_and_config_cycles": 15333,
+          "launch_and_poll_cycles": 114
+        },
+        {
+          "case": 10,
+          "length": 256,
+          "result": 41459,
+          "kernel_cycles": 67,
+          "load_and_config_cycles": 15393,
+          "launch_and_poll_cycles": 114
+        },
+        {
+          "case": 11,
+          "length": 256,
+          "result": 4194304,
+          "kernel_cycles": 67,
+          "load_and_config_cycles": 15393,
+          "launch_and_poll_cycles": 114
+        },
+        {
+          "case": 12,
+          "length": 256,
+          "result": -4161536,
+          "kernel_cycles": 67,
+          "load_and_config_cycles": 15393,
+          "launch_and_poll_cycles": 114
+        },
+        {
+          "case": 13,
+          "length": 256,
+          "result": 4129024,
+          "kernel_cycles": 67,
+          "load_and_config_cycles": 15393,
+          "launch_and_poll_cycles": 114
+        },
+        {
+          "case": 14,
+          "length": 256,
+          "result": 0,
+          "kernel_cycles": 67,
+          "load_and_config_cycles": 15393,
+          "launch_and_poll_cycles": 114
+        }
+      ]
+    },
+    {
+      "lanes": 8,
+      "oracle_cases": 40,
+      "dot_256_cycles": 35,
+      "soc_cycles": 111469,
+      "firmware_workloads": [
+        {
+          "case": 0,
+          "length": 1,
+          "result": -5324,
+          "kernel_cycles": 4,
+          "load_and_config_cycles": 93,
+          "launch_and_poll_cycles": 36
+        },
+        {
+          "case": 1,
+          "length": 2,
+          "result": 6750,
+          "kernel_cycles": 4,
+          "load_and_config_cycles": 153,
+          "launch_and_poll_cycles": 36
+        },
+        {
+          "case": 2,
+          "length": 7,
+          "result": 18223,
+          "kernel_cycles": 4,
+          "load_and_config_cycles": 453,
+          "launch_and_poll_cycles": 36
+        },
+        {
+          "case": 3,
+          "length": 8,
+          "result": -5582,
+          "kernel_cycles": 4,
+          "load_and_config_cycles": 513,
+          "launch_and_poll_cycles": 36
+        },
+        {
+          "case": 4,
+          "length": 9,
+          "result": -4034,
+          "kernel_cycles": 5,
+          "load_and_config_cycles": 573,
+          "launch_and_poll_cycles": 62
+        },
+        {
+          "case": 5,
+          "length": 15,
+          "result": -28766,
+          "kernel_cycles": 5,
+          "load_and_config_cycles": 933,
+          "launch_and_poll_cycles": 62
+        },
+        {
+          "case": 6,
+          "length": 31,
+          "result": 30849,
+          "kernel_cycles": 7,
+          "load_and_config_cycles": 1893,
+          "launch_and_poll_cycles": 62
+        },
+        {
+          "case": 7,
+          "length": 64,
+          "result": 22980,
+          "kernel_cycles": 11,
+          "load_and_config_cycles": 3873,
+          "launch_and_poll_cycles": 62
+        },
+        {
+          "case": 8,
+          "length": 127,
+          "result": -45492,
+          "kernel_cycles": 19,
+          "load_and_config_cycles": 7653,
+          "launch_and_poll_cycles": 62
+        },
+        {
+          "case": 9,
+          "length": 255,
+          "result": -18138,
+          "kernel_cycles": 35,
+          "load_and_config_cycles": 15333,
+          "launch_and_poll_cycles": 88
+        },
+        {
+          "case": 10,
+          "length": 256,
+          "result": 41459,
+          "kernel_cycles": 35,
+          "load_and_config_cycles": 15393,
+          "launch_and_poll_cycles": 88
+        },
+        {
+          "case": 11,
+          "length": 256,
+          "result": 4194304,
+          "kernel_cycles": 35,
+          "load_and_config_cycles": 15393,
+          "launch_and_poll_cycles": 88
+        },
+        {
+          "case": 12,
+          "length": 256,
+          "result": -4161536,
+          "kernel_cycles": 35,
+          "load_and_config_cycles": 15393,
+          "launch_and_poll_cycles": 88
+        },
+        {
+          "case": 13,
+          "length": 256,
+          "result": 4129024,
+          "kernel_cycles": 35,
+          "load_and_config_cycles": 15393,
+          "launch_and_poll_cycles": 88
+        },
+        {
+          "case": 14,
+          "length": 256,
+          "result": 0,
+          "kernel_cycles": 35,
+          "load_and_config_cycles": 15393,
+          "launch_and_poll_cycles": 88
+        }
+      ]
+    }
+  ]
+}

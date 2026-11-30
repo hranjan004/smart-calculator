@@ -1,0 +1,25 @@
+50 verified runs
+100 verified runs
+150 verified runs
+200 verified runs
+{
+  "provenance": "physical iCEBreaker V1.1a UART capture; embedded hardware cycle counters",
+  "board_serial": "ib0K3xH8",
+  "port": "/dev/cu.usbserial-ib0K3xH81",
+  "lanes": 1,
+  "clock_hz_nominal": 12000000,
+  "oscillator_independently_measured": false,
+  "baud": 1000000,
+  "warmups": 5,
+  "measured_runs": 200,
+  "validated_dot_products": 3075,
+  "host_roundtrip_ms_median": 15.095917,
+  "host_roundtrip_ms_p95": 15.315834,
+  "host_roundtrip_ms_min": 14.406167,
+  "host_roundtrip_ms_max": 27.644584,
+  "soc_cycles_unique": [
+    112977
+  ],
+  "bitstream_sha256": "4b37932372c9ead18404f86703a94491754d824a22f42709c1eef20391560376",
+  "power_measured": false
+}

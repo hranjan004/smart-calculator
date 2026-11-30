@@ -1,0 +1,7 @@
+init..
+cdone: high
+reset..
+cdone: low
+programming..
+cdone: low
+Bye.

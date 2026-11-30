@@ -1,0 +1,345 @@
+{
+  "variants": [
+    {
+      "lanes": 1,
+      "accelerator_cells": {
+        "SB_DFFSR": 5,
+        "SB_LUT4": 270,
+        "$scopeinfo": 1,
+        "SB_DFFESR": 178,
+        "SB_CARRY": 123,
+        "SB_RAM40_4K": 1,
+        "SB_DFF": 42,
+        "SB_MAC16": 1,
+        "SB_DFFESS": 1
+      },
+      "mapped_tests": "PASS",
+      "timing_target_mhz": 20,
+      "timing_harness_route_pass": true,
+      "harness_fmax": {
+        "clk$SB_IO_IN_$glb_clk": {
+          "achieved": 35.43209457397461,
+          "constraint": 20
+        }
+      },
+      "harness_utilization": {
+        "ICESTORM_DSP": {
+          "available": 8,
+          "used": 1
+        },
+        "ICESTORM_HFOSC": {
+          "available": 1,
+          "used": 0
+        },
+        "ICESTORM_LC": {
+          "available": 5280,
+          "used": 574
+        },
+        "ICESTORM_LFOSC": {
+          "available": 1,
+          "used": 0
+        },
+        "ICESTORM_PLL": {
+          "available": 1,
+          "used": 0
+        },
+        "ICESTORM_RAM": {
+          "available": 30,
+          "used": 1
+        },
+        "ICESTORM_SPRAM": {
+          "available": 4,
+          "used": 0
+        },
+        "IO_I3C": {
+          "available": 2,
+          "used": 0
+        },
+        "SB_GB": {
+          "available": 8,
+          "used": 5
+        },
+        "SB_I2C": {
+          "available": 2,
+          "used": 0
+        },
+        "SB_IO": {
+          "available": 39,
+          "used": 5
+        },
+        "SB_LEDDA_IP": {
+          "available": 1,
+          "used": 0
+        },
+        "SB_RGBA_DRV": {
+          "available": 1,
+          "used": 0
+        },
+        "SB_SPI": {
+          "available": 2,
+          "used": 0
+        },
+        "SB_WARMBOOT": {
+          "available": 1,
+          "used": 0
+        }
+      }
+    },
+    {
+      "lanes": 2,
+      "accelerator_cells": {
+        "SB_DFFSR": 5,
+        "SB_LUT4": 375,
+        "$scopeinfo": 1,
+        "SB_DFFESR": 219,
+        "SB_CARRY": 255,
+        "SB_RAM40_4K": 2,
+        "SB_DFF": 43,
+        "SB_MAC16": 2,
+        "SB_DFFESS": 1
+      },
+      "mapped_tests": "PASS",
+      "timing_target_mhz": 20,
+      "timing_harness_route_pass": true,
+      "harness_fmax": {
+        "clk$SB_IO_IN_$glb_clk": {
+          "achieved": 35.04099655151367,
+          "constraint": 20
+        }
+      },
+      "harness_utilization": {
+        "ICESTORM_DSP": {
+          "available": 8,
+          "used": 2
+        },
+        "ICESTORM_HFOSC": {
+          "available": 1,
+          "used": 0
+        },
+        "ICESTORM_LC": {
+          "available": 5280,
+          "used": 699
+        },
+        "ICESTORM_LFOSC": {
+          "available": 1,
+          "used": 0
+        },
+        "ICESTORM_PLL": {
+          "available": 1,
+          "used": 0
+        },
+        "ICESTORM_RAM": {
+          "available": 30,
+          "used": 2
+        },
+        "ICESTORM_SPRAM": {
+          "available": 4,
+          "used": 0
+        },
+        "IO_I3C": {
+          "available": 2,
+          "used": 0
+        },
+        "SB_GB": {
+          "available": 8,
+          "used": 5
+        },
+        "SB_I2C": {
+          "available": 2,
+          "used": 0
+        },
+        "SB_IO": {
+          "available": 39,
+          "used": 5
+        },
+        "SB_LEDDA_IP": {
+          "available": 1,
+          "used": 0
+        },
+        "SB_RGBA_DRV": {
+          "available": 1,
+          "used": 0
+        },
+        "SB_SPI": {
+          "available": 2,
+          "used": 0
+        },
+        "SB_WARMBOOT": {
+          "available": 1,
+          "used": 0
+        }
+      }
+    },
+    {
+      "lanes": 4,
+      "accelerator_cells": {
+        "SB_DFFSR": 5,
+        "SB_LUT4": 602,
+        "$scopeinfo": 1,
+        "SB_DFFESR": 283,
+        "SB_CARRY": 377,
+        "SB_RAM40_4K": 4,
+        "SB_DFF": 46,
+        "SB_MAC16": 4,
+        "SB_DFFESS": 1
+      },
+      "mapped_tests": "PASS",
+      "timing_target_mhz": 20,
+      "timing_harness_route_pass": true,
+      "harness_fmax": {
+        "clk$SB_IO_IN_$glb_clk": {
+          "achieved": 34.04487228393555,
+          "constraint": 20
+        }
+      },
+      "harness_utilization": {
+        "ICESTORM_DSP": {
+          "available": 8,
+          "used": 4
+        },
+        "ICESTORM_HFOSC": {
+          "available": 1,
+          "used": 0
+        },
+        "ICESTORM_LC": {
+          "available": 5280,
+          "used": 990
+        },
+        "ICESTORM_LFOSC": {
+          "available": 1,
+          "used": 0
+        },
+        "ICESTORM_PLL": {
+          "available": 1,
+          "used": 0
+        },
+        "ICESTORM_RAM": {
+          "available": 30,
+          "used": 4
+        },
+        "ICESTORM_SPRAM": {
+          "available": 4,
+          "used": 0
+        },
+        "IO_I3C": {
+          "available": 2,
+          "used": 0
+        },
+        "SB_GB": {
+          "available": 8,
+          "used": 5
+        },
+        "SB_I2C": {
+          "available": 2,
+          "used": 0
+        },
+        "SB_IO": {
+          "available": 39,
+          "used": 5
+        },
+        "SB_LEDDA_IP": {
+          "available": 1,
+          "used": 0
+        },
+        "SB_RGBA_DRV": {
+          "available": 1,
+          "used": 0
+        },
+        "SB_SPI": {
+          "available": 2,
+          "used": 0
+        },
+        "SB_WARMBOOT": {
+          "available": 1,
+          "used": 0
+        }
+      }
+    },
+    {
+      "lanes": 8,
+      "accelerator_cells": {
+        "SB_DFFSR": 5,
+        "SB_LUT4": 1057,
+        "$scopeinfo": 1,
+        "SB_DFFESR": 411,
+        "SB_CARRY": 621,
+        "SB_RAM40_4K": 8,
+        "SB_DFF": 53,
+        "SB_MAC16": 8,
+        "SB_DFFESS": 1
+      },
+      "mapped_tests": "PASS",
+      "timing_target_mhz": 20,
+      "timing_harness_route_pass": true,
+      "harness_fmax": {
+        "clk$SB_IO_IN_$glb_clk": {
+          "achieved": 33.2579460144043,
+          "constraint": 20
+        }
+      },
+      "harness_utilization": {
+        "ICESTORM_DSP": {
+          "available": 8,
+          "used": 8
+        },
+        "ICESTORM_HFOSC": {
+          "available": 1,
+          "used": 0
+        },
+        "ICESTORM_LC": {
+          "available": 5280,
+          "used": 1541
+        },
+        "ICESTORM_LFOSC": {
+          "available": 1,
+          "used": 0
+        },
+        "ICESTORM_PLL": {
+          "available": 1,
+          "used": 0
+        },
+        "ICESTORM_RAM": {
+          "available": 30,
+          "used": 8
+        },
+        "ICESTORM_SPRAM": {
+          "available": 4,
+          "used": 0
+        },
+        "IO_I3C": {
+          "available": 2,
+          "used": 0
+        },
+        "SB_GB": {
+          "available": 8,
+          "used": 5
+        },
+        "SB_I2C": {
+          "available": 2,
+          "used": 0
+        },
+        "SB_IO": {
+          "available": 39,
+          "used": 5
+        },
+        "SB_LEDDA_IP": {
+          "available": 1,
+          "used": 0
+        },
+        "SB_RGBA_DRV": {
+          "available": 1,
+          "used": 0
+        },
+        "SB_SPI": {
+          "available": 2,
+          "used": 0
+        },
+        "SB_WARMBOOT": {
+          "available": 1,
+          "used": 0
+        }
+      }
+    }
+  ],
+  "scope": "iCE40 technology mapping; timing only for accelerator characterization harness"
+}

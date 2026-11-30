@@ -1,0 +1,21 @@
+{
+  "board": "iCEBreaker V1.1a",
+  "serial": "ib0K3xH8",
+  "backup_bytes": 262144,
+  "backup_sha256": "60c4cde5c7453ddd4920c04a691c58a8555c92f9a05923f3f3009f9036ab9a3e",
+  "sram_attempt": "programmer exit 0 but CDONE low; host received 0 bytes",
+  "physical_measurements_completed": true,
+  "flash_write": "explicitly approved by user; both candidate images programmed and verified",
+  "one_and_eight_lane_pin_simulation": "PASS",
+  "one_and_eight_lane_12mhz_board_route": "PASS",
+  "original_flash_verified_unchanged": true,
+  "original_flash_reloaded_cdone_high": true,
+  "python": "3.9.6 (default, Nov 11 2024, 03:15:38) \n[Clang 16.0.0 (clang-1600.0.26.6)]",
+  "client_date": "2026-11-29",
+  "original_image_restored": true,
+  "restoration_verified": true,
+  "restoration_cdone_high": true,
+  "validated_dot_products_including_warmups": 6150,
+  "measured_dot_products_excluding_warmups": 6000,
+  "all_physical_reports_match_rtl": true
+}

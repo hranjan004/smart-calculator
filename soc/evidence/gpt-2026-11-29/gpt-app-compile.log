@@ -1,0 +1,8 @@
+firmware/gpt/calc.c: In function 'gpt_query':
+firmware/gpt/calc.c:94:2: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+   94 |  for(int i=0;i<al;i++) r->toks[n++]=VOC[out[i]]; r->toks[n]=0;
+      |  ^~~
+firmware/gpt/calc.c:94:50: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+   94 |  for(int i=0;i<al;i++) r->toks[n++]=VOC[out[i]]; r->toks[n]=0;
+      |                                                  ^
+~/.espressif/tools/riscv32-esp-elf/esp-14.2.0_20260121/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/14.2.0/../../../../riscv32-esp-elf/bin/ld: warning: build/gpt/app.elf has a LOAD segment with RWX permissions

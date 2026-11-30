@@ -1,0 +1,134 @@
+{
+  "params_float": 69760,
+  "cfg": {
+    "d": 64,
+    "heads": 4,
+    "layers": 2,
+    "ff": 128,
+    "ctx": 18,
+    "vocab": 24
+  },
+  "calibration_max": [
+    [
+      2.5756288174616033,
+      4.385609676257792
+    ],
+    [
+      3.708236262054477,
+      7.756817511025187
+    ]
+  ],
+  "s_attn": [
+    3,
+    3
+  ],
+  "s_gelu": [
+    4,
+    4
+  ],
+  "float_teacher_forced_wrong": 0,
+  "int8_exhaustive_correct": 190088,
+  "cases": 190090,
+  "per_op": {
+    "+": {
+      "cases": 117130,
+      "wrong": 0
+    },
+    "-": {
+      "cases": 65536,
+      "wrong": 0
+    },
+    "*": {
+      "cases": 2560,
+      "wrong": 2
+    },
+    "<": {
+      "cases": 2048,
+      "wrong": 0
+    },
+    ">": {
+      "cases": 2048,
+      "wrong": 0
+    },
+    "P": {
+      "cases": 256,
+      "wrong": 0
+    },
+    "E": {
+      "cases": 256,
+      "wrong": 0
+    },
+    "O": {
+      "cases": 256,
+      "wrong": 0
+    }
+  },
+  "examples_wrong": {
+    "*": [
+      [
+        "*",
+        24,
+        9
+      ],
+      [
+        "*",
+        42,
+        3
+      ]
+    ]
+  },
+  "int8_model_sha256": "5fc10853813cd332ba6650fe0ef29e6520569bbc9f00cb1c5d0d22d0baf64212",
+  "composite": {
+    "multiply_0_255_x_0_255": {
+      "cases": 65536,
+      "wrong": 96,
+      "examples": [
+        [
+          24,
+          9
+        ],
+        [
+          24,
+          19
+        ],
+        [
+          24,
+          29
+        ],
+        [
+          24,
+          39
+        ],
+        [
+          24,
+          49
+        ],
+        [
+          24,
+          59
+        ],
+        [
+          24,
+          69
+        ],
+        [
+          24,
+          79
+        ],
+        [
+          24,
+          89
+        ],
+        [
+          24,
+          90
+        ]
+      ]
+    },
+    "primes_between_all_intervals": {
+      "cases": 32896,
+      "wrong": 0
+    }
+  },
+  "provenance": "host numpy integer reference; exhaustive over all supported inputs"
+}

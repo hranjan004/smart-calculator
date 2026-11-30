@@ -1,0 +1,15 @@
+captured 02-enter-first-32bit
+captured 03-enter-second-with-suggestion
+captured 04-command-menu
+captured 05-add-overflow
+captured 06-multiply-64bit
+captured 07-overflow-underflow-report
+captured 08-bitwise
+captured 09-divide-modulo
+captured 10-shift-right
+captured 11-primes-between
+captured 12-suggestions
+captured 13-gpt-long-multiplication
+captured 14-gpt-subtract
+captured 15-gpt-self-test
+done

@@ -1,0 +1,1717 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.55 (git sha1 60f126cd00c94892782470192d6c9f7abebe7c05, clang++ 17.0.0 -fPIC -O3)
+
+-- Running command `read_verilog rtl/int8_dot.v rtl/accelerator.v rtl/timing_top.v; chparam -set LANES 4 timing_top; synth_ice40 -dsp -top timing_top -json build/timing-4.json; check -assert' --
+
+1. Executing Verilog-2005 frontend: rtl/int8_dot.v
+Parsing Verilog input from `rtl/int8_dot.v' to AST representation.
+Generating RTLIL representation for module `\int8_dot'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/accelerator.v
+Parsing Verilog input from `rtl/accelerator.v' to AST representation.
+Generating RTLIL representation for module `\accelerator'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/timing_top.v
+Parsing Verilog input from `rtl/timing_top.v' to AST representation.
+Generating RTLIL representation for module `\timing_top'.
+Successfully finished Verilog frontend.
+Parameter \LANES = 4
+
+4. Executing AST frontend in derive mode using pre-parsed AST for module `\timing_top'.
+Parameter \LANES = 4
+Generating RTLIL representation for module `$paramod\timing_top\LANES=32'00000000000000000000000000000100'.
+
+5. Executing SYNTH_ICE40 pass.
+
+5.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/ice40/cells_sim.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/ice40/cells_sim.v' to AST representation.
+Generating RTLIL representation for module `\SB_IO'.
+Generating RTLIL representation for module `\SB_GB_IO'.
+Generating RTLIL representation for module `\SB_GB'.
+Generating RTLIL representation for module `\SB_LUT4'.
+Generating RTLIL representation for module `\SB_CARRY'.
+Generating RTLIL representation for module `\SB_DFF'.
+Generating RTLIL representation for module `\SB_DFFE'.
+Generating RTLIL representation for module `\SB_DFFSR'.
+Generating RTLIL representation for module `\SB_DFFR'.
+Generating RTLIL representation for module `\SB_DFFSS'.
+Generating RTLIL representation for module `\SB_DFFS'.
+Generating RTLIL representation for module `\SB_DFFESR'.
+Generating RTLIL representation for module `\SB_DFFER'.
+Generating RTLIL representation for module `\SB_DFFESS'.
+Generating RTLIL representation for module `\SB_DFFES'.
+Generating RTLIL representation for module `\SB_DFFN'.
+Generating RTLIL representation for module `\SB_DFFNE'.
+Generating RTLIL representation for module `\SB_DFFNSR'.
+Generating RTLIL representation for module `\SB_DFFNR'.
+Generating RTLIL representation for module `\SB_DFFNSS'.
+Generating RTLIL representation for module `\SB_DFFNS'.
+Generating RTLIL representation for module `\SB_DFFNESR'.
+Generating RTLIL representation for module `\SB_DFFNER'.
+Generating RTLIL representation for module `\SB_DFFNESS'.
+Generating RTLIL representation for module `\SB_DFFNES'.
+Generating RTLIL representation for module `\SB_RAM40_4K'.
+Generating RTLIL representation for module `\SB_RAM40_4KNR'.
+Generating RTLIL representation for module `\SB_RAM40_4KNW'.
+Generating RTLIL representation for module `\SB_RAM40_4KNRNW'.
+Generating RTLIL representation for module `\ICESTORM_LC'.
+Generating RTLIL representation for module `\SB_PLL40_CORE'.
+Generating RTLIL representation for module `\SB_PLL40_PAD'.
+Generating RTLIL representation for module `\SB_PLL40_2_PAD'.
+Generating RTLIL representation for module `\SB_PLL40_2F_CORE'.
+Generating RTLIL representation for module `\SB_PLL40_2F_PAD'.
+Generating RTLIL representation for module `\SB_WARMBOOT'.
+Generating RTLIL representation for module `\SB_SPRAM256KA'.
+Generating RTLIL representation for module `\SB_HFOSC'.
+Generating RTLIL representation for module `\SB_LFOSC'.
+Generating RTLIL representation for module `\SB_RGBA_DRV'.
+Generating RTLIL representation for module `\SB_LED_DRV_CUR'.
+Generating RTLIL representation for module `\SB_RGB_DRV'.
+Generating RTLIL representation for module `\SB_I2C'.
+Generating RTLIL representation for module `\SB_SPI'.
+Generating RTLIL representation for module `\SB_LEDDA_IP'.
+Generating RTLIL representation for module `\SB_FILTER_50NS'.
+Generating RTLIL representation for module `\SB_IO_I3C'.
+Generating RTLIL representation for module `\SB_IO_OD'.
+Generating RTLIL representation for module `\SB_MAC16'.
+Generating RTLIL representation for module `\ICESTORM_RAM'.
+Successfully finished Verilog frontend.
+
+5.2. Executing HIERARCHY pass (managing design hierarchy).
+
+5.2.1. Analyzing design hierarchy..
+Top module:  \timing_top
+Used module:     \accelerator
+Used module:         \int8_dot
+Parameter \LANES = 8
+
+5.2.2. Executing AST frontend in derive mode using pre-parsed AST for module `\int8_dot'.
+Parameter \LANES = 8
+Generating RTLIL representation for module `$paramod\int8_dot\LANES=s32'00000000000000000000000000001000'.
+Parameter \LANES = 4
+
+5.2.3. Executing AST frontend in derive mode using pre-parsed AST for module `\accelerator'.
+Parameter \LANES = 4
+Generating RTLIL representation for module `$paramod\accelerator\LANES=32'00000000000000000000000000000100'.
+
+5.2.4. Analyzing design hierarchy..
+Top module:  \timing_top
+Used module:     $paramod\accelerator\LANES=32'00000000000000000000000000000100
+Used module:         \int8_dot
+Parameter \LANES = 4
+
+5.2.5. Executing AST frontend in derive mode using pre-parsed AST for module `\int8_dot'.
+Parameter \LANES = 4
+Generating RTLIL representation for module `$paramod\int8_dot\LANES=32'00000000000000000000000000000100'.
+
+5.2.6. Analyzing design hierarchy..
+Top module:  \timing_top
+Used module:     $paramod\accelerator\LANES=32'00000000000000000000000000000100
+Used module:         $paramod\int8_dot\LANES=32'00000000000000000000000000000100
+
+5.2.7. Analyzing design hierarchy..
+Top module:  \timing_top
+Used module:     $paramod\accelerator\LANES=32'00000000000000000000000000000100
+Used module:         $paramod\int8_dot\LANES=32'00000000000000000000000000000100
+Removing unused module `$paramod\int8_dot\LANES=s32'00000000000000000000000000001000'.
+Removing unused module `\accelerator'.
+Removing unused module `\int8_dot'.
+Removed 3 unused modules.
+
+5.3. Executing PROC pass (convert processes to netlists).
+
+5.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$rtl/timing_top.v:9$297 in module timing_top.
+Marked 10 switch rules as full_case in process $proc$rtl/accelerator.v:18$959 in module $paramod\accelerator\LANES=32'00000000000000000000000000000100.
+Marked 2 switch rules as full_case in process $proc$rtl/int8_dot.v:16$1081 in module $paramod\int8_dot\LANES=32'00000000000000000000000000000100.
+Marked 2 switch rules as full_case in process $proc$rtl/int8_dot.v:16$1051 in module $paramod\int8_dot\LANES=32'00000000000000000000000000000100.
+Marked 2 switch rules as full_case in process $proc$rtl/int8_dot.v:16$1021 in module $paramod\int8_dot\LANES=32'00000000000000000000000000000100.
+Marked 2 switch rules as full_case in process $proc$rtl/int8_dot.v:16$991 in module $paramod\int8_dot\LANES=32'00000000000000000000000000000100.
+Marked 2 switch rules as full_case in process $proc$rtl/int8_dot.v:29$981 in module $paramod\int8_dot\LANES=32'00000000000000000000000000000100.
+Removed a total of 0 dead cases.
+
+5.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 26 assignments to connections.
+
+5.3.4. Executing PROC_INIT pass (extract init attributes).
+
+5.3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+5.3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~31 debug messages>
+
+5.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\timing_top.$proc$rtl/timing_top.v:9$297'.
+     1/3: $0\response[33:0]
+     2/3: $0\shift[52:0]
+     3/3: $0\request[52:0]
+Creating decoders for process `$paramod\accelerator\LANES=32'00000000000000000000000000000100.$proc$rtl/accelerator.v:18$959'.
+     1/6: $0\start[0:0]
+     2/6: $0\ready[0:0]
+     3/6: $0\error[0:0]
+     4/6: $0\rdata[31:0]
+     5/6: $0\done[0:0]
+     6/6: $0\length[31:0]
+Creating decoders for process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:0$1111'.
+Creating decoders for process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1081'.
+     1/4: $1$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_EN[15:0]$1092
+     2/4: $1$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_DATA[15:0]$1091
+     3/4: $1$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_ADDR[31:0]$1090
+     4/4: $0\bank[3].acc[31:0]
+Creating decoders for process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1051'.
+     1/4: $1$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_EN[15:0]$1062
+     2/4: $1$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_DATA[15:0]$1061
+     3/4: $1$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_ADDR[31:0]$1060
+     4/4: $0\bank[2].acc[31:0]
+Creating decoders for process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1021'.
+     1/4: $1$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_EN[15:0]$1032
+     2/4: $1$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_DATA[15:0]$1031
+     3/4: $1$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_ADDR[31:0]$1030
+     4/4: $0\bank[1].acc[31:0]
+Creating decoders for process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$991'.
+     1/4: $1$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_EN[15:0]$1002
+     2/4: $1$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_DATA[15:0]$1001
+     3/4: $1$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_ADDR[31:0]$1000
+     4/4: $0\bank[0].acc[31:0]
+Creating decoders for process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:29$981'.
+     1/7: $0\done[0:0]
+     2/7: $0\rows[8:0]
+     3/7: $0\count[8:0]
+     4/7: $0\tick[8:0]
+     5/7: $0\cycles[31:0]
+     6/7: $0\result[31:0]
+     7/7: $0\busy[0:0]
+Creating decoders for process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:28$976'.
+
+5.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\sums[0]' from process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:0$1111'.
+No latch inferred for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\sums[1]' from process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:0$1111'.
+No latch inferred for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\sums[2]' from process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:0$1111'.
+No latch inferred for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\sums[3]' from process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:0$1111'.
+No latch inferred for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\i' from process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:28$976'.
+No latch inferred for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\reduced' from process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:28$976'.
+
+5.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\timing_top.\shift' using process `\timing_top.$proc$rtl/timing_top.v:9$297'.
+  created $dff cell `$procdff$1382' with positive edge clock.
+Creating register for signal `\timing_top.\request' using process `\timing_top.$proc$rtl/timing_top.v:9$297'.
+  created $dff cell `$procdff$1383' with positive edge clock.
+Creating register for signal `\timing_top.\response' using process `\timing_top.$proc$rtl/timing_top.v:9$297'.
+  created $dff cell `$procdff$1384' with positive edge clock.
+Creating register for signal `$paramod\accelerator\LANES=32'00000000000000000000000000000100.\start' using process `$paramod\accelerator\LANES=32'00000000000000000000000000000100.$proc$rtl/accelerator.v:18$959'.
+  created $dff cell `$procdff$1385' with positive edge clock.
+Creating register for signal `$paramod\accelerator\LANES=32'00000000000000000000000000000100.\length' using process `$paramod\accelerator\LANES=32'00000000000000000000000000000100.$proc$rtl/accelerator.v:18$959'.
+  created $dff cell `$procdff$1386' with positive edge clock.
+Creating register for signal `$paramod\accelerator\LANES=32'00000000000000000000000000000100.\done' using process `$paramod\accelerator\LANES=32'00000000000000000000000000000100.$proc$rtl/accelerator.v:18$959'.
+  created $dff cell `$procdff$1387' with positive edge clock.
+Creating register for signal `$paramod\accelerator\LANES=32'00000000000000000000000000000100.\ready' using process `$paramod\accelerator\LANES=32'00000000000000000000000000000100.$proc$rtl/accelerator.v:18$959'.
+  created $dff cell `$procdff$1388' with positive edge clock.
+Creating register for signal `$paramod\accelerator\LANES=32'00000000000000000000000000000100.\rdata' using process `$paramod\accelerator\LANES=32'00000000000000000000000000000100.$proc$rtl/accelerator.v:18$959'.
+  created $dff cell `$procdff$1389' with positive edge clock.
+Creating register for signal `$paramod\accelerator\LANES=32'00000000000000000000000000000100.\error' using process `$paramod\accelerator\LANES=32'00000000000000000000000000000100.$proc$rtl/accelerator.v:18$959'.
+  created $dff cell `$procdff$1390' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\bank[3].rd' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1081'.
+  created $dff cell `$procdff$1391' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\bank[3].product' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1081'.
+  created $dff cell `$procdff$1392' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\bank[3].acc' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1081'.
+  created $dff cell `$procdff$1393' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_ADDR' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1081'.
+  created $dff cell `$procdff$1394' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_DATA' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1081'.
+  created $dff cell `$procdff$1395' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_EN' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1081'.
+  created $dff cell `$procdff$1396' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\bank[2].rd' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1051'.
+  created $dff cell `$procdff$1397' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\bank[2].product' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1051'.
+  created $dff cell `$procdff$1398' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\bank[2].acc' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1051'.
+  created $dff cell `$procdff$1399' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_ADDR' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1051'.
+  created $dff cell `$procdff$1400' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_DATA' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1051'.
+  created $dff cell `$procdff$1401' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_EN' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1051'.
+  created $dff cell `$procdff$1402' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\bank[1].rd' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1021'.
+  created $dff cell `$procdff$1403' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\bank[1].product' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1021'.
+  created $dff cell `$procdff$1404' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\bank[1].acc' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1021'.
+  created $dff cell `$procdff$1405' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_ADDR' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1021'.
+  created $dff cell `$procdff$1406' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_DATA' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1021'.
+  created $dff cell `$procdff$1407' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_EN' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1021'.
+  created $dff cell `$procdff$1408' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\bank[0].rd' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$991'.
+  created $dff cell `$procdff$1409' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\bank[0].product' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$991'.
+  created $dff cell `$procdff$1410' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\bank[0].acc' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$991'.
+  created $dff cell `$procdff$1411' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_ADDR' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$991'.
+  created $dff cell `$procdff$1412' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_DATA' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$991'.
+  created $dff cell `$procdff$1413' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_EN' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$991'.
+  created $dff cell `$procdff$1414' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\busy' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:29$981'.
+  created $dff cell `$procdff$1415' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\done' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:29$981'.
+  created $dff cell `$procdff$1416' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\result' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:29$981'.
+  created $dff cell `$procdff$1417' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\cycles' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:29$981'.
+  created $dff cell `$procdff$1418' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\tick' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:29$981'.
+  created $dff cell `$procdff$1419' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\count' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:29$981'.
+  created $dff cell `$procdff$1420' with positive edge clock.
+Creating register for signal `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.\rows' using process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:29$981'.
+  created $dff cell `$procdff$1421' with positive edge clock.
+
+5.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\timing_top.$proc$rtl/timing_top.v:9$297'.
+Removing empty process `timing_top.$proc$rtl/timing_top.v:9$297'.
+Found and cleaned up 13 empty switches in `$paramod\accelerator\LANES=32'00000000000000000000000000000100.$proc$rtl/accelerator.v:18$959'.
+Removing empty process `$paramod\accelerator\LANES=32'00000000000000000000000000000100.$proc$rtl/accelerator.v:18$959'.
+Removing empty process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:0$1111'.
+Found and cleaned up 3 empty switches in `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1081'.
+Removing empty process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1081'.
+Found and cleaned up 3 empty switches in `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1051'.
+Removing empty process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1051'.
+Found and cleaned up 3 empty switches in `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1021'.
+Removing empty process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$1021'.
+Found and cleaned up 3 empty switches in `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$991'.
+Removing empty process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:16$991'.
+Found and cleaned up 4 empty switches in `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:29$981'.
+Removing empty process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:29$981'.
+Removing empty process `$paramod\int8_dot\LANES=32'00000000000000000000000000000100.$proc$rtl/int8_dot.v:28$976'.
+Cleaned up 31 empty switches.
+
+5.3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+Optimizing module $paramod\accelerator\LANES=32'00000000000000000000000000000100.
+<suppressed ~8 debug messages>
+Optimizing module $paramod\int8_dot\LANES=32'00000000000000000000000000000100.
+<suppressed ~1 debug messages>
+
+5.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\accelerator\LANES=32'00000000000000000000000000000100.
+Deleting now unused module $paramod\int8_dot\LANES=32'00000000000000000000000000000100.
+<suppressed ~2 debug messages>
+
+5.5. Executing TRIBUF pass.
+
+5.6. Executing DEMINOUT pass (demote inout ports to input or output).
+
+5.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+<suppressed ~36 debug messages>
+
+5.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \timing_top..
+Removed 13 unused cells and 177 unused wires.
+<suppressed ~16 debug messages>
+
+5.9. Executing CHECK pass (checking for obvious problems).
+Checking module timing_top...
+Found and reported 0 problems.
+
+5.10. Executing OPT pass (performing simple optimizations).
+
+5.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+
+5.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\timing_top'.
+<suppressed ~141 debug messages>
+Removed a total of 47 cells.
+
+5.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \timing_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $flatten\dut.\engine.$procmux$1374: \dut.engine.busy -> 1'0
+      Replacing known input bits on port A of cell $flatten\dut.\engine.$procmux$1372: \dut.engine.busy -> 1'1
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~33 debug messages>
+
+5.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \timing_top.
+    New ctrl vector for $pmux cell $flatten\dut.$procmux$1160: $auto$opt_reduce.cc:137:opt_pmux$1429
+    Consolidated identical input bits for $mux cell $flatten\dut.\engine.$procmux$1269:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\dut.\engine.$0$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_EN[15:0]$1084
+      New ports: A=1'0, B=1'1, Y=$flatten\dut.\engine.$0$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_EN[15:0]$1084 [0]
+      New connections: $flatten\dut.\engine.$0$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_EN[15:0]$1084 [15:1] = { $flatten\dut.\engine.$0$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_EN[15:0]$1084 [0] $flatten\dut.\engine.$0$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_EN[15:0]$1084 [0] $flatten\dut.\engine.$0$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_EN[15:0]$1084 [0] $flatten\dut.\engine.$0$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_EN[15:0]$1084 [0] $flatten\dut.\engine.$0$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_EN[15:0]$1084 [0] $flatten\dut.\engine.$0$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_EN[15:0]$1084 [0] $flatten\dut.\engine.$0$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_EN[15:0]$1084 [0] $flatten\dut.\engine.$0$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_EN[15:0]$1084 [0] $flatten\dut.\engine.$0$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_EN[15:0]$1084 [0] $flatten\dut.\engine.$0$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_EN[15:0]$1084 [0] $flatten\dut.\engine.$0$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_EN[15:0]$1084 [0] $flatten\dut.\engine.$0$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_EN[15:0]$1084 [0] $flatten\dut.\engine.$0$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_EN[15:0]$1084 [0] $flatten\dut.\engine.$0$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_EN[15:0]$1084 [0] $flatten\dut.\engine.$0$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_EN[15:0]$1084 [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.\engine.$procmux$1283:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\dut.\engine.$0$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_EN[15:0]$1054
+      New ports: A=1'0, B=1'1, Y=$flatten\dut.\engine.$0$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_EN[15:0]$1054 [0]
+      New connections: $flatten\dut.\engine.$0$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_EN[15:0]$1054 [15:1] = { $flatten\dut.\engine.$0$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_EN[15:0]$1054 [0] $flatten\dut.\engine.$0$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_EN[15:0]$1054 [0] $flatten\dut.\engine.$0$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_EN[15:0]$1054 [0] $flatten\dut.\engine.$0$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_EN[15:0]$1054 [0] $flatten\dut.\engine.$0$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_EN[15:0]$1054 [0] $flatten\dut.\engine.$0$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_EN[15:0]$1054 [0] $flatten\dut.\engine.$0$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_EN[15:0]$1054 [0] $flatten\dut.\engine.$0$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_EN[15:0]$1054 [0] $flatten\dut.\engine.$0$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_EN[15:0]$1054 [0] $flatten\dut.\engine.$0$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_EN[15:0]$1054 [0] $flatten\dut.\engine.$0$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_EN[15:0]$1054 [0] $flatten\dut.\engine.$0$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_EN[15:0]$1054 [0] $flatten\dut.\engine.$0$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_EN[15:0]$1054 [0] $flatten\dut.\engine.$0$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_EN[15:0]$1054 [0] $flatten\dut.\engine.$0$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_EN[15:0]$1054 [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.\engine.$procmux$1297:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\dut.\engine.$0$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_EN[15:0]$1024
+      New ports: A=1'0, B=1'1, Y=$flatten\dut.\engine.$0$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_EN[15:0]$1024 [0]
+      New connections: $flatten\dut.\engine.$0$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_EN[15:0]$1024 [15:1] = { $flatten\dut.\engine.$0$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_EN[15:0]$1024 [0] $flatten\dut.\engine.$0$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_EN[15:0]$1024 [0] $flatten\dut.\engine.$0$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_EN[15:0]$1024 [0] $flatten\dut.\engine.$0$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_EN[15:0]$1024 [0] $flatten\dut.\engine.$0$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_EN[15:0]$1024 [0] $flatten\dut.\engine.$0$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_EN[15:0]$1024 [0] $flatten\dut.\engine.$0$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_EN[15:0]$1024 [0] $flatten\dut.\engine.$0$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_EN[15:0]$1024 [0] $flatten\dut.\engine.$0$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_EN[15:0]$1024 [0] $flatten\dut.\engine.$0$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_EN[15:0]$1024 [0] $flatten\dut.\engine.$0$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_EN[15:0]$1024 [0] $flatten\dut.\engine.$0$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_EN[15:0]$1024 [0] $flatten\dut.\engine.$0$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_EN[15:0]$1024 [0] $flatten\dut.\engine.$0$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_EN[15:0]$1024 [0] $flatten\dut.\engine.$0$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_EN[15:0]$1024 [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.\engine.$procmux$1311:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\dut.\engine.$0$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_EN[15:0]$994
+      New ports: A=1'0, B=1'1, Y=$flatten\dut.\engine.$0$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_EN[15:0]$994 [0]
+      New connections: $flatten\dut.\engine.$0$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_EN[15:0]$994 [15:1] = { $flatten\dut.\engine.$0$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_EN[15:0]$994 [0] $flatten\dut.\engine.$0$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_EN[15:0]$994 [0] $flatten\dut.\engine.$0$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_EN[15:0]$994 [0] $flatten\dut.\engine.$0$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_EN[15:0]$994 [0] $flatten\dut.\engine.$0$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_EN[15:0]$994 [0] $flatten\dut.\engine.$0$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_EN[15:0]$994 [0] $flatten\dut.\engine.$0$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_EN[15:0]$994 [0] $flatten\dut.\engine.$0$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_EN[15:0]$994 [0] $flatten\dut.\engine.$0$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_EN[15:0]$994 [0] $flatten\dut.\engine.$0$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_EN[15:0]$994 [0] $flatten\dut.\engine.$0$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_EN[15:0]$994 [0] $flatten\dut.\engine.$0$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_EN[15:0]$994 [0] $flatten\dut.\engine.$0$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_EN[15:0]$994 [0] $flatten\dut.\engine.$0$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_EN[15:0]$994 [0] $flatten\dut.\engine.$0$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_EN[15:0]$994 [0] }
+  Optimizing cells in module \timing_top.
+Performed a total of 5 changes.
+
+5.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\timing_top'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+5.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \timing_top..
+Removed 0 unused cells and 51 unused wires.
+<suppressed ~1 debug messages>
+
+5.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+
+5.10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \timing_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+5.10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \timing_top.
+Performed a total of 0 changes.
+
+5.10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\timing_top'.
+Removed a total of 0 cells.
+
+5.10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \timing_top..
+
+5.10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+
+5.10.16. Finished OPT passes. (There is nothing left to do.)
+
+5.11. Executing FSM pass (extract and optimize FSM).
+
+5.11.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+5.11.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+5.11.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.11.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \timing_top..
+
+5.11.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.11.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+5.11.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+5.11.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+5.12. Executing OPT pass (performing simple optimizations).
+
+5.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+
+5.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\timing_top'.
+Removed a total of 0 cells.
+
+5.12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \timing_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+5.12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \timing_top.
+Performed a total of 0 changes.
+
+5.12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\timing_top'.
+Removed a total of 0 cells.
+
+5.12.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$1384 ($dff) from module timing_top (D = $procmux$1113_Y [32:0], Q = \response [32:0], rval = 33'000000000000000000000000000000000).
+Adding SRST signal on $procdff$1384 ($dff) from module timing_top (D = \dut.done, Q = \response [33], rval = 1'0).
+Adding SRST signal on $procdff$1383 ($dff) from module timing_top (D = $procmux$1122_Y, Q = \request, rval = 53'00000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1436 ($sdff) from module timing_top (D = \shift, Q = \request).
+Adding SRST signal on $procdff$1382 ($dff) from module timing_top (D = { \shift [51:0] \serial_in }, Q = \shift, rval = 53'00000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $flatten\dut.\engine.$procdff$1421 ($dff) from module timing_top (D = $flatten\dut.\engine.$procmux$1335_Y, Q = \dut.engine.rows, rval = 9'000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1439 ($sdff) from module timing_top (D = $flatten\dut.\engine.$div$rtl/int8_dot.v:33$986_Y [8:0], Q = \dut.engine.rows).
+Adding SRST signal on $flatten\dut.\engine.$procdff$1420 ($dff) from module timing_top (D = $flatten\dut.\engine.$procmux$1341_Y, Q = \dut.engine.count, rval = 9'000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1441 ($sdff) from module timing_top (D = \dut.length [8:0], Q = \dut.engine.count).
+Adding SRST signal on $flatten\dut.\engine.$procdff$1419 ($dff) from module timing_top (D = $flatten\dut.\engine.$procmux$1346_Y, Q = \dut.engine.tick, rval = 9'000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1443 ($sdff) from module timing_top (D = $flatten\dut.\engine.$add$rtl/int8_dot.v:35$988_Y, Q = \dut.engine.tick).
+Adding SRST signal on $flatten\dut.\engine.$procdff$1418 ($dff) from module timing_top (D = $flatten\dut.\engine.$procmux$1354_Y, Q = \dut.engine.cycles, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$1447 ($sdff) from module timing_top (D = $flatten\dut.\engine.$add$rtl/int8_dot.v:35$987_Y, Q = \dut.engine.cycles).
+Adding SRST signal on $flatten\dut.\engine.$procdff$1417 ($dff) from module timing_top (D = $flatten\dut.\engine.$procmux$1367_Y, Q = \dut.engine.result, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$1451 ($sdff) from module timing_top (D = \dut.engine.reduced, Q = \dut.engine.result).
+Adding SRST signal on $flatten\dut.\engine.$procdff$1416 ($dff) from module timing_top (D = $flatten\dut.\engine.$procmux$1324_Y, Q = \dut.engine.done, rval = 1'0).
+Adding SRST signal on $flatten\dut.\engine.$procdff$1415 ($dff) from module timing_top (D = $flatten\dut.\engine.$procmux$1377_Y, Q = \dut.engine.busy, rval = 1'0).
+Adding SRST signal on $flatten\dut.\engine.$procdff$1411 ($dff) from module timing_top (D = $flatten\dut.\engine.$procmux$1319_Y, Q = \dut.engine.bank[0].acc, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$1463 ($sdff) from module timing_top (D = $flatten\dut.\engine.$add$rtl/int8_dot.v:22$1020_Y, Q = \dut.engine.bank[0].acc).
+Adding SRST signal on $flatten\dut.\engine.$procdff$1405 ($dff) from module timing_top (D = $flatten\dut.\engine.$procmux$1305_Y, Q = \dut.engine.bank[1].acc, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$1465 ($sdff) from module timing_top (D = $flatten\dut.\engine.$add$rtl/int8_dot.v:22$1050_Y, Q = \dut.engine.bank[1].acc).
+Adding SRST signal on $flatten\dut.\engine.$procdff$1399 ($dff) from module timing_top (D = $flatten\dut.\engine.$procmux$1291_Y, Q = \dut.engine.bank[2].acc, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$1467 ($sdff) from module timing_top (D = $flatten\dut.\engine.$add$rtl/int8_dot.v:22$1080_Y, Q = \dut.engine.bank[2].acc).
+Adding SRST signal on $flatten\dut.\engine.$procdff$1393 ($dff) from module timing_top (D = $flatten\dut.\engine.$procmux$1277_Y, Q = \dut.engine.bank[3].acc, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$1469 ($sdff) from module timing_top (D = $flatten\dut.\engine.$add$rtl/int8_dot.v:22$1110_Y, Q = \dut.engine.bank[3].acc).
+Adding SRST signal on $flatten\dut.$procdff$1390 ($dff) from module timing_top (D = $flatten\dut.$procmux$1193_Y, Q = \dut.error, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1471 ($sdff) from module timing_top (D = $flatten\dut.$procmux$1191_Y, Q = \dut.error).
+Adding SRST signal on $flatten\dut.$procdff$1389 ($dff) from module timing_top (D = $flatten\dut.$procmux$1211_Y, Q = \dut.rdata, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$1477 ($sdff) from module timing_top (D = $flatten\dut.$procmux$1209_Y, Q = \dut.rdata).
+Adding SRST signal on $flatten\dut.$procdff$1388 ($dff) from module timing_top (D = $flatten\dut.$procmux$1154_Y, Q = \dut.ready, rval = 1'0).
+Adding SRST signal on $flatten\dut.$procdff$1387 ($dff) from module timing_top (D = $flatten\dut.$procmux$1240_Y, Q = \dut.done, rval = 1'0).
+Adding SRST signal on $flatten\dut.$procdff$1386 ($dff) from module timing_top (D = $flatten\dut.$procmux$1263_Y, Q = \dut.length, rval = 256).
+Adding EN signal on $auto$ff.cc:266:slice$1481 ($sdff) from module timing_top (D = \request [35:4], Q = \dut.length).
+Adding SRST signal on $flatten\dut.$procdff$1385 ($dff) from module timing_top (D = $flatten\dut.$procmux$1131_Y, Q = \dut.start, rval = 1'0).
+
+5.12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \timing_top..
+Removed 52 unused cells and 52 unused wires.
+<suppressed ~53 debug messages>
+
+5.12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+
+5.12.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.12.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \timing_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+5.12.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \timing_top.
+Performed a total of 0 changes.
+
+5.12.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\timing_top'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+5.12.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.12.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \timing_top..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+5.12.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+
+5.12.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.12.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \timing_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+5.12.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \timing_top.
+Performed a total of 0 changes.
+
+5.12.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\timing_top'.
+Removed a total of 0 cells.
+
+5.12.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.12.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \timing_top..
+
+5.12.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+
+5.12.23. Finished OPT passes. (There is nothing left to do.)
+
+5.13. Executing WREDUCE pass (reducing word size of cells).
+Removed top 26 address bits (of 32) from memory init port timing_top.$flatten\dut.\engine.$auto$proc_memwr.cc:45:proc_memwr$1422 (dut.engine.bank[3].mem).
+Removed top 26 address bits (of 32) from memory init port timing_top.$flatten\dut.\engine.$auto$proc_memwr.cc:45:proc_memwr$1423 (dut.engine.bank[2].mem).
+Removed top 26 address bits (of 32) from memory init port timing_top.$flatten\dut.\engine.$auto$proc_memwr.cc:45:proc_memwr$1424 (dut.engine.bank[1].mem).
+Removed top 26 address bits (of 32) from memory init port timing_top.$flatten\dut.\engine.$auto$proc_memwr.cc:45:proc_memwr$1425 (dut.engine.bank[0].mem).
+Removed top 26 address bits (of 32) from memory read port timing_top.$flatten\dut.\engine.$memrd$\bank[0].mem$rtl/int8_dot.v:18$1004 (dut.engine.bank[0].mem).
+Removed top 26 address bits (of 32) from memory read port timing_top.$flatten\dut.\engine.$memrd$\bank[1].mem$rtl/int8_dot.v:18$1034 (dut.engine.bank[1].mem).
+Removed top 26 address bits (of 32) from memory read port timing_top.$flatten\dut.\engine.$memrd$\bank[2].mem$rtl/int8_dot.v:18$1064 (dut.engine.bank[2].mem).
+Removed top 26 address bits (of 32) from memory read port timing_top.$flatten\dut.\engine.$memrd$\bank[3].mem$rtl/int8_dot.v:18$1094 (dut.engine.bank[3].mem).
+Removed top 1 bits (of 34) from mux cell timing_top.$procmux$1113 ($mux).
+Removed top 29 bits (of 32) from port B of cell timing_top.$flatten\dut.\engine.$add$rtl/int8_dot.v:33$984 ($add).
+Removed top 31 bits (of 32) from port B of cell timing_top.$flatten\dut.\engine.$sub$rtl/int8_dot.v:33$985 ($sub).
+Removed top 21 bits (of 32) from port Y of cell timing_top.$flatten\dut.\engine.$sub$rtl/int8_dot.v:33$985 ($sub).
+Removed top 21 bits (of 32) from port A of cell timing_top.$flatten\dut.\engine.$sub$rtl/int8_dot.v:33$985 ($sub).
+Converting cell timing_top.$flatten\dut.\engine.$mul$rtl/int8_dot.v:19$1006 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell timing_top.$flatten\dut.\engine.$mul$rtl/int8_dot.v:19$1006 ($mul).
+Removed top 8 bits (of 16) from port B of cell timing_top.$flatten\dut.\engine.$mul$rtl/int8_dot.v:19$1006 ($mul).
+Removed top 30 bits (of 32) from port B of cell timing_top.$flatten\dut.\engine.$ge$rtl/int8_dot.v:21$1010 ($ge).
+Removed top 30 bits (of 32) from port B of cell timing_top.$flatten\dut.\engine.$add$rtl/int8_dot.v:21$1012 ($add).
+Removed top 22 bits (of 32) from port Y of cell timing_top.$flatten\dut.\engine.$add$rtl/int8_dot.v:21$1012 ($add).
+Removed top 22 bits (of 32) from port B of cell timing_top.$flatten\dut.\engine.$lt$rtl/int8_dot.v:21$1013 ($lt).
+Removed top 30 bits (of 32) from port B of cell timing_top.$flatten\dut.\engine.$sub$rtl/int8_dot.v:21$1015 ($sub).
+Removed top 22 bits (of 32) from port Y of cell timing_top.$flatten\dut.\engine.$sub$rtl/int8_dot.v:21$1015 ($sub).
+Removed top 1 bits (of 2) from port B of cell timing_top.$flatten\dut.\engine.$eq$rtl/int8_dot.v:17$1028 ($eq).
+Converting cell timing_top.$flatten\dut.\engine.$mul$rtl/int8_dot.v:19$1036 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell timing_top.$flatten\dut.\engine.$mul$rtl/int8_dot.v:19$1036 ($mul).
+Removed top 8 bits (of 16) from port B of cell timing_top.$flatten\dut.\engine.$mul$rtl/int8_dot.v:19$1036 ($mul).
+Converting cell timing_top.$flatten\dut.\engine.$add$rtl/int8_dot.v:21$1047 ($add) from unsigned to signed.
+Removed top 20 bits (of 32) from port A of cell timing_top.$flatten\dut.\engine.$add$rtl/int8_dot.v:21$1047 ($add).
+Removed top 30 bits (of 32) from port B of cell timing_top.$flatten\dut.\engine.$add$rtl/int8_dot.v:21$1047 ($add).
+Removed top 19 bits (of 32) from port Y of cell timing_top.$flatten\dut.\engine.$add$rtl/int8_dot.v:21$1047 ($add).
+Converting cell timing_top.$flatten\dut.\engine.$mul$rtl/int8_dot.v:19$1066 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell timing_top.$flatten\dut.\engine.$mul$rtl/int8_dot.v:19$1066 ($mul).
+Removed top 8 bits (of 16) from port B of cell timing_top.$flatten\dut.\engine.$mul$rtl/int8_dot.v:19$1066 ($mul).
+Converting cell timing_top.$flatten\dut.\engine.$add$rtl/int8_dot.v:21$1077 ($add) from unsigned to signed.
+Removed top 20 bits (of 32) from port A of cell timing_top.$flatten\dut.\engine.$add$rtl/int8_dot.v:21$1077 ($add).
+Removed top 29 bits (of 32) from port B of cell timing_top.$flatten\dut.\engine.$add$rtl/int8_dot.v:21$1077 ($add).
+Removed top 19 bits (of 32) from port Y of cell timing_top.$flatten\dut.\engine.$add$rtl/int8_dot.v:21$1077 ($add).
+Converting cell timing_top.$flatten\dut.\engine.$mul$rtl/int8_dot.v:19$1096 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell timing_top.$flatten\dut.\engine.$mul$rtl/int8_dot.v:19$1096 ($mul).
+Removed top 8 bits (of 16) from port B of cell timing_top.$flatten\dut.\engine.$mul$rtl/int8_dot.v:19$1096 ($mul).
+Converting cell timing_top.$flatten\dut.\engine.$add$rtl/int8_dot.v:21$1107 ($add) from unsigned to signed.
+Removed top 20 bits (of 32) from port A of cell timing_top.$flatten\dut.\engine.$add$rtl/int8_dot.v:21$1107 ($add).
+Removed top 29 bits (of 32) from port B of cell timing_top.$flatten\dut.\engine.$add$rtl/int8_dot.v:21$1107 ($add).
+Removed top 19 bits (of 32) from port Y of cell timing_top.$flatten\dut.\engine.$add$rtl/int8_dot.v:21$1107 ($add).
+Removed top 26 bits (of 32) from mux cell timing_top.$flatten\dut.\engine.$procmux$1275 ($mux).
+Removed top 26 bits (of 32) from mux cell timing_top.$flatten\dut.\engine.$procmux$1289 ($mux).
+Removed top 26 bits (of 32) from mux cell timing_top.$flatten\dut.\engine.$procmux$1303 ($mux).
+Removed top 26 bits (of 32) from mux cell timing_top.$flatten\dut.\engine.$procmux$1317 ($mux).
+Removed top 13 bits (of 16) from port B of cell timing_top.$flatten\dut.$procmux$1165_CMP0 ($eq).
+Removed top 12 bits (of 16) from port B of cell timing_top.$flatten\dut.$procmux$1164_CMP0 ($eq).
+Removed top 12 bits (of 16) from port B of cell timing_top.$flatten\dut.$procmux$1163_CMP0 ($eq).
+Removed top 11 bits (of 16) from port B of cell timing_top.$flatten\dut.$procmux$1162_CMP0 ($eq).
+Removed top 11 bits (of 16) from port B of cell timing_top.$flatten\dut.$procmux$1161_CMP0 ($eq).
+Removed top 23 bits (of 32) from port B of cell timing_top.$flatten\dut.$le$rtl/accelerator.v:32$969 ($le).
+Removed top 31 bits (of 32) from port B of cell timing_top.$flatten\dut.$gt$rtl/accelerator.v:32$967 ($gt).
+Removed top 31 bits (of 32) from port B of cell timing_top.$flatten\dut.$eq$rtl/accelerator.v:32$964 ($eq).
+Removed top 30 bits (of 32) from port B of cell timing_top.$flatten\dut.$eq$rtl/accelerator.v:31$963 ($eq).
+Removed top 3 bits (of 16) from port B of cell timing_top.$flatten\dut.$lt$rtl/accelerator.v:12$950 ($lt).
+Removed top 3 bits (of 16) from port B of cell timing_top.$flatten\dut.$ge$rtl/accelerator.v:12$949 ($ge).
+Removed top 21 bits (of 32) from port Y of cell timing_top.$flatten\dut.\engine.$add$rtl/int8_dot.v:33$984 ($add).
+Removed top 21 bits (of 32) from port A of cell timing_top.$flatten\dut.\engine.$add$rtl/int8_dot.v:33$984 ($add).
+Removed top 26 bits (of 32) from wire timing_top.$flatten\dut.\engine.$0$memwr$\bank[0].mem$rtl/int8_dot.v:17$972_ADDR[31:0]$992.
+Removed top 26 bits (of 32) from wire timing_top.$flatten\dut.\engine.$0$memwr$\bank[1].mem$rtl/int8_dot.v:17$973_ADDR[31:0]$1022.
+Removed top 26 bits (of 32) from wire timing_top.$flatten\dut.\engine.$0$memwr$\bank[2].mem$rtl/int8_dot.v:17$974_ADDR[31:0]$1052.
+Removed top 26 bits (of 32) from wire timing_top.$flatten\dut.\engine.$0$memwr$\bank[3].mem$rtl/int8_dot.v:17$975_ADDR[31:0]$1082.
+Removed top 1 bits (of 16) from wire timing_top.$flatten\dut.\engine.$0\bank[2].product[15:0].
+Removed top 1 bits (of 16) from wire timing_top.$flatten\dut.\engine.$0\bank[2].rd[15:0].
+Removed top 1 bits (of 16) from wire timing_top.$flatten\dut.\engine.$0\bank[3].product[15:0].
+Removed top 22 bits (of 32) from wire timing_top.$flatten\dut.\engine.$add$rtl/int8_dot.v:21$1012_Y.
+Removed top 21 bits (of 32) from wire timing_top.$flatten\dut.\engine.$add$rtl/int8_dot.v:33$984_Y.
+Removed top 23 bits (of 32) from wire timing_top.$flatten\dut.\engine.$div$rtl/int8_dot.v:33$986_Y.
+Removed top 2 bits (of 32) from wire timing_top.$flatten\dut.\engine.$sub$rtl/int8_dot.v:21$1015_Y.
+Removed top 1 bits (of 34) from wire timing_top.$procmux$1113_Y.
+
+5.14. Executing PEEPOPT pass (run peephole optimizers).
+
+5.15. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \timing_top..
+Removed 0 unused cells and 13 unused wires.
+<suppressed ~1 debug messages>
+
+5.16. Executing SHARE pass (SAT-based resource sharing).
+
+5.17. Executing TECHMAP pass (map to technology primitives).
+
+5.17.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/cmp2lut.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/cmp2lut.v' to AST representation.
+Generating RTLIL representation for module `\_90_lut_cmp_'.
+Successfully finished Verilog frontend.
+
+5.17.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~218 debug messages>
+
+5.18. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+
+5.19. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \timing_top..
+
+5.20. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\dut.engine.bank[0].mem'[0] in module `\timing_top': merging output FF to cell.
+    Write port 0: non-transparent.
+Checking read port `\dut.engine.bank[1].mem'[0] in module `\timing_top': merging output FF to cell.
+    Write port 0: non-transparent.
+Checking read port `\dut.engine.bank[2].mem'[0] in module `\timing_top': merging output FF to cell.
+    Write port 0: non-transparent.
+Checking read port `\dut.engine.bank[3].mem'[0] in module `\timing_top': merging output FF to cell.
+    Write port 0: non-transparent.
+
+5.21. Executing WREDUCE pass (reducing word size of cells).
+
+5.22. Executing TECHMAP pass (map to technology primitives).
+
+5.22.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/mul2dsp.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+5.22.2. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/ice40/dsp_map.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/ice40/dsp_map.v' to AST representation.
+Generating RTLIL representation for module `\$__MUL16X16'.
+Successfully finished Verilog frontend.
+
+5.22.3. Continuing TECHMAP pass.
+Using template $paramod$cc733e0dbb038034434917c1e0de96998ec4103f\_80_mul for cells of type $mul.
+Using template $paramod$847755e374fe8e98a7fe8f73d56c696632216207\$__MUL16X16 for cells of type $__MUL16X16.
+No more expansions possible.
+<suppressed ~112 debug messages>
+
+5.23. Executing OPT_EXPR pass (perform const folding).
+
+5.24. Executing WREDUCE pass (reducing word size of cells).
+
+5.25. Executing ICE40_DSP pass (map multipliers).
+Checking timing_top.$flatten\dut.\engine.$mul$rtl/int8_dot.v:19$1096 for iCE40 DSP inference.
+  clock: \clk (posedge) ffFJKG:$flatten\dut.\engine.$procdff$1392
+Checking timing_top.$flatten\dut.\engine.$mul$rtl/int8_dot.v:19$1066 for iCE40 DSP inference.
+  clock: \clk (posedge) ffFJKG:$flatten\dut.\engine.$procdff$1398
+Checking timing_top.$flatten\dut.\engine.$mul$rtl/int8_dot.v:19$1006 for iCE40 DSP inference.
+  clock: \clk (posedge) ffFJKG:$flatten\dut.\engine.$procdff$1410
+Checking timing_top.$flatten\dut.\engine.$mul$rtl/int8_dot.v:19$1036 for iCE40 DSP inference.
+  clock: \clk (posedge) ffFJKG:$flatten\dut.\engine.$procdff$1404
+<suppressed ~40 debug messages>
+
+5.26. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module timing_top:
+  creating $macc model for $flatten\dut.\engine.$add$rtl/int8_dot.v:21$1012 ($add).
+  creating $macc model for $flatten\dut.\engine.$add$rtl/int8_dot.v:21$1047 ($add).
+  creating $macc model for $flatten\dut.\engine.$add$rtl/int8_dot.v:21$1077 ($add).
+  creating $macc model for $flatten\dut.\engine.$add$rtl/int8_dot.v:21$1107 ($add).
+  creating $macc model for $flatten\dut.\engine.$add$rtl/int8_dot.v:22$1020 ($add).
+  creating $macc model for $flatten\dut.\engine.$add$rtl/int8_dot.v:22$1050 ($add).
+  creating $macc model for $flatten\dut.\engine.$add$rtl/int8_dot.v:22$1080 ($add).
+  creating $macc model for $flatten\dut.\engine.$add$rtl/int8_dot.v:22$1110 ($add).
+  creating $macc model for $flatten\dut.\engine.$add$rtl/int8_dot.v:28$978 ($add).
+  creating $macc model for $flatten\dut.\engine.$add$rtl/int8_dot.v:28$979 ($add).
+  creating $macc model for $flatten\dut.\engine.$add$rtl/int8_dot.v:28$980 ($add).
+  creating $macc model for $flatten\dut.\engine.$add$rtl/int8_dot.v:33$984 ($add).
+  creating $macc model for $flatten\dut.\engine.$add$rtl/int8_dot.v:35$987 ($add).
+  creating $macc model for $flatten\dut.\engine.$add$rtl/int8_dot.v:35$988 ($add).
+  creating $macc model for $flatten\dut.\engine.$sub$rtl/int8_dot.v:21$1015 ($sub).
+  creating $macc model for $flatten\dut.\engine.$sub$rtl/int8_dot.v:33$985 ($sub).
+  merging $macc model for $flatten\dut.\engine.$add$rtl/int8_dot.v:33$984 into $flatten\dut.\engine.$sub$rtl/int8_dot.v:33$985.
+  merging $macc model for $flatten\dut.\engine.$add$rtl/int8_dot.v:28$979 into $flatten\dut.\engine.$add$rtl/int8_dot.v:28$980.
+  merging $macc model for $flatten\dut.\engine.$add$rtl/int8_dot.v:28$978 into $flatten\dut.\engine.$add$rtl/int8_dot.v:28$980.
+  creating $alu model for $macc $flatten\dut.\engine.$add$rtl/int8_dot.v:35$987.
+  creating $alu model for $macc $flatten\dut.\engine.$add$rtl/int8_dot.v:35$988.
+  creating $alu model for $macc $flatten\dut.\engine.$sub$rtl/int8_dot.v:21$1015.
+  creating $alu model for $macc $flatten\dut.\engine.$add$rtl/int8_dot.v:22$1110.
+  creating $alu model for $macc $flatten\dut.\engine.$add$rtl/int8_dot.v:22$1080.
+  creating $alu model for $macc $flatten\dut.\engine.$add$rtl/int8_dot.v:22$1050.
+  creating $alu model for $macc $flatten\dut.\engine.$add$rtl/int8_dot.v:22$1020.
+  creating $alu model for $macc $flatten\dut.\engine.$add$rtl/int8_dot.v:21$1107.
+  creating $alu model for $macc $flatten\dut.\engine.$add$rtl/int8_dot.v:21$1077.
+  creating $alu model for $macc $flatten\dut.\engine.$add$rtl/int8_dot.v:21$1047.
+  creating $alu model for $macc $flatten\dut.\engine.$add$rtl/int8_dot.v:21$1012.
+  creating $macc cell for $flatten\dut.\engine.$sub$rtl/int8_dot.v:33$985: $auto$alumacc.cc:365:replace_macc$1607
+  creating $macc cell for $flatten\dut.\engine.$add$rtl/int8_dot.v:28$980: $auto$alumacc.cc:365:replace_macc$1608
+  creating $alu model for $flatten\dut.$ge$rtl/accelerator.v:12$949 ($ge): new $alu
+  creating $alu model for $flatten\dut.$gt$rtl/accelerator.v:32$967 ($gt): new $alu
+  creating $alu model for $flatten\dut.$le$rtl/accelerator.v:32$969 ($le): new $alu
+  creating $alu model for $flatten\dut.$lt$rtl/accelerator.v:12$950 ($lt): new $alu
+  creating $alu model for $flatten\dut.\engine.$ge$rtl/int8_dot.v:21$1010 ($ge): merged with $flatten\dut.\engine.$sub$rtl/int8_dot.v:21$1015.
+  creating $alu model for $flatten\dut.\engine.$lt$rtl/int8_dot.v:21$1013 ($lt): new $alu
+  creating $alu model for $flatten\dut.\engine.$lt$rtl/int8_dot.v:21$1018 ($lt): new $alu
+  creating $alu model for $flatten\dut.\engine.$lt$rtl/int8_dot.v:21$1048 ($lt): new $alu
+  creating $alu model for $flatten\dut.\engine.$lt$rtl/int8_dot.v:21$1078 ($lt): new $alu
+  creating $alu model for $flatten\dut.\engine.$lt$rtl/int8_dot.v:21$1108 ($lt): new $alu
+  creating $alu cell for $flatten\dut.\engine.$lt$rtl/int8_dot.v:21$1108: $auto$alumacc.cc:495:replace_alu$1618
+  creating $alu cell for $flatten\dut.\engine.$lt$rtl/int8_dot.v:21$1078: $auto$alumacc.cc:495:replace_alu$1623
+  creating $alu cell for $flatten\dut.\engine.$lt$rtl/int8_dot.v:21$1048: $auto$alumacc.cc:495:replace_alu$1628
+  creating $alu cell for $flatten\dut.\engine.$lt$rtl/int8_dot.v:21$1018: $auto$alumacc.cc:495:replace_alu$1633
+  creating $alu cell for $flatten\dut.\engine.$lt$rtl/int8_dot.v:21$1013: $auto$alumacc.cc:495:replace_alu$1638
+  creating $alu cell for $flatten\dut.$lt$rtl/accelerator.v:12$950: $auto$alumacc.cc:495:replace_alu$1643
+  creating $alu cell for $flatten\dut.$le$rtl/accelerator.v:32$969: $auto$alumacc.cc:495:replace_alu$1648
+  creating $alu cell for $flatten\dut.$gt$rtl/accelerator.v:32$967: $auto$alumacc.cc:495:replace_alu$1657
+  creating $alu cell for $flatten\dut.$ge$rtl/accelerator.v:12$949: $auto$alumacc.cc:495:replace_alu$1668
+  creating $alu cell for $flatten\dut.\engine.$add$rtl/int8_dot.v:21$1012: $auto$alumacc.cc:495:replace_alu$1681
+  creating $alu cell for $flatten\dut.\engine.$add$rtl/int8_dot.v:21$1047: $auto$alumacc.cc:495:replace_alu$1684
+  creating $alu cell for $flatten\dut.\engine.$add$rtl/int8_dot.v:21$1077: $auto$alumacc.cc:495:replace_alu$1687
+  creating $alu cell for $flatten\dut.\engine.$add$rtl/int8_dot.v:21$1107: $auto$alumacc.cc:495:replace_alu$1690
+  creating $alu cell for $flatten\dut.\engine.$add$rtl/int8_dot.v:22$1020: $auto$alumacc.cc:495:replace_alu$1693
+  creating $alu cell for $flatten\dut.\engine.$add$rtl/int8_dot.v:22$1050: $auto$alumacc.cc:495:replace_alu$1696
+  creating $alu cell for $flatten\dut.\engine.$add$rtl/int8_dot.v:22$1080: $auto$alumacc.cc:495:replace_alu$1699
+  creating $alu cell for $flatten\dut.\engine.$add$rtl/int8_dot.v:22$1110: $auto$alumacc.cc:495:replace_alu$1702
+  creating $alu cell for $flatten\dut.\engine.$sub$rtl/int8_dot.v:21$1015, $flatten\dut.\engine.$ge$rtl/int8_dot.v:21$1010: $auto$alumacc.cc:495:replace_alu$1705
+  creating $alu cell for $flatten\dut.\engine.$add$rtl/int8_dot.v:35$988: $auto$alumacc.cc:495:replace_alu$1718
+  creating $alu cell for $flatten\dut.\engine.$add$rtl/int8_dot.v:35$987: $auto$alumacc.cc:495:replace_alu$1721
+  created 20 $alu and 2 $macc cells.
+
+5.27. Executing OPT pass (performing simple optimizations).
+
+5.27.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+<suppressed ~3 debug messages>
+
+5.27.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\timing_top'.
+Removed a total of 0 cells.
+
+5.27.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \timing_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+5.27.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \timing_top.
+Performed a total of 0 changes.
+
+5.27.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\timing_top'.
+Removed a total of 0 cells.
+
+5.27.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.27.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \timing_top..
+Removed 7 unused cells and 126 unused wires.
+<suppressed ~9 debug messages>
+
+5.27.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+
+5.27.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.27.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \timing_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+5.27.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \timing_top.
+Performed a total of 0 changes.
+
+5.27.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\timing_top'.
+Removed a total of 0 cells.
+
+5.27.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.27.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \timing_top..
+
+5.27.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+
+5.27.16. Finished OPT passes. (There is nothing left to do.)
+
+5.28. Executing MEMORY pass.
+
+5.28.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+5.28.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+5.28.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+5.28.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+5.28.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+5.28.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \timing_top..
+
+5.28.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+5.28.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+5.28.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \timing_top..
+
+5.28.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.29. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \timing_top..
+
+5.30. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+found attribute 'ram_style = block' on memory timing_top.dut.engine.bank[0].mem, forced mapping to block RAM
+mapping memory timing_top.dut.engine.bank[0].mem via $__ICE40_RAM4K_
+found attribute 'ram_style = block' on memory timing_top.dut.engine.bank[1].mem, forced mapping to block RAM
+mapping memory timing_top.dut.engine.bank[1].mem via $__ICE40_RAM4K_
+found attribute 'ram_style = block' on memory timing_top.dut.engine.bank[2].mem, forced mapping to block RAM
+mapping memory timing_top.dut.engine.bank[2].mem via $__ICE40_RAM4K_
+found attribute 'ram_style = block' on memory timing_top.dut.engine.bank[3].mem, forced mapping to block RAM
+mapping memory timing_top.dut.engine.bank[3].mem via $__ICE40_RAM4K_
+<suppressed ~264 debug messages>
+
+5.31. Executing TECHMAP pass (map to technology primitives).
+
+5.31.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/ice40/brams_map.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/ice40/brams_map.v' to AST representation.
+Generating RTLIL representation for module `\$__ICE40_RAM4K_'.
+Successfully finished Verilog frontend.
+
+5.31.2. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/ice40/spram_map.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/ice40/spram_map.v' to AST representation.
+Generating RTLIL representation for module `\$__ICE40_SPRAM_'.
+Successfully finished Verilog frontend.
+
+5.31.3. Continuing TECHMAP pass.
+Using template $paramod$a1f6b5309207cf102bfb625dccbd224ad06df61d\$__ICE40_RAM4K_ for cells of type $__ICE40_RAM4K_.
+No more expansions possible.
+<suppressed ~31 debug messages>
+
+5.32. Executing ICE40_BRAMINIT pass.
+
+5.33. Executing OPT pass (performing simple optimizations).
+
+5.33.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+<suppressed ~77 debug messages>
+
+5.33.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\timing_top'.
+<suppressed ~75 debug messages>
+Removed a total of 25 cells.
+
+5.33.3. Executing OPT_DFF pass (perform DFF optimizations).
+Removing always-active EN on $auto$mem.cc:1146:emulate_transparency$1790 ($dffe) from module timing_top.
+
+5.33.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \timing_top..
+Removed 2 unused cells and 139 unused wires.
+<suppressed ~4 debug messages>
+
+5.33.5. Rerunning OPT passes. (Removed registers in this run.)
+
+5.33.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+
+5.33.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\timing_top'.
+Removed a total of 0 cells.
+
+5.33.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.33.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \timing_top..
+
+5.33.10. Finished fast OPT passes.
+
+5.34. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+5.35. Executing OPT pass (performing simple optimizations).
+
+5.35.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+
+5.35.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\timing_top'.
+Removed a total of 0 cells.
+
+5.35.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \timing_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+5.35.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \timing_top.
+Performed a total of 0 changes.
+
+5.35.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\timing_top'.
+Removed a total of 0 cells.
+
+5.35.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.35.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \timing_top..
+
+5.35.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+
+5.35.9. Finished OPT passes. (There is nothing left to do.)
+
+5.36. Executing ICE40_WRAPCARRY pass (wrap carries).
+
+5.37. Executing TECHMAP pass (map to technology primitives).
+
+5.37.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+5.37.2. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/ice40/arith_map.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/ice40/arith_map.v' to AST representation.
+Generating RTLIL representation for module `\_80_ice40_alu'.
+Successfully finished Verilog frontend.
+
+5.37.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$19189243523493d505a4933d1bad417c570ea8a6\_80_ice40_alu for cells of type $alu.
+Using template $paramod$cc2d88de9c0ebaea0acaec2a3293c8443c32e83f\_80_ice40_alu for cells of type $alu.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \dut.engine.bank[0].acc (32 bits, unsigned)
+  add \dut.engine.bank[3].acc (32 bits, unsigned)
+  add \dut.engine.bank[2].acc (32 bits, unsigned)
+  add \dut.engine.bank[1].acc (32 bits, unsigned)
+Using template $paramod$6a42b6fefed750f8a1c58eab59479d960557103c\_80_ice40_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_or.
+Using template $paramod$53700bbee849b2010ad0b60a61ccd204a10e24ca\_80_ice40_alu for cells of type $alu.
+Using template $paramod$68eb2ee261b49d479fb9d9ec0659e1d20891082b\_80_ice40_alu for cells of type $alu.
+Using template $paramod$a2af9b43308e3114c3b5dd3f4dc3329b2387395d\_80_ice40_alu for cells of type $alu.
+Using template $paramod$49641a5ace7a8dbedd31c417f5a1b54fcecf6c7d\_80_ice40_alu for cells of type $alu.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_80_ice40_alu for cells of type $alu.
+Using template $paramod$487c0d6ce38e02d4d40b33bf9d69d05e54d0cf31\_80_ice40_alu for cells of type $alu.
+Using template $paramod$fd4dc8287e86625de200277d04494c510a8e792d\_80_ice40_alu for cells of type $alu.
+  add \dut.length [10:0] (11 bits, unsigned)
+  add 11'00000000011 (11 bits, unsigned)
+Using template $paramod$59b03ae2620a41577de8da5f5c97b2919e82362b\_90_pmux for cells of type $pmux.
+Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for cells of type $pmux.
+Using template $paramod$8742280fdebca84e1c87f2a86ed84f62d558f4cc\_80_ice40_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$c9511eeb847f2aa95252b1013477609463f67ee0\_80_ice40_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod$ec32b97001540459632a2df9accd677d3703ea0f\_80_ice40_alu for cells of type $alu.
+No more expansions possible.
+<suppressed ~700 debug messages>
+
+5.38. Executing OPT pass (performing simple optimizations).
+
+5.38.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+<suppressed ~1042 debug messages>
+
+5.38.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\timing_top'.
+<suppressed ~1161 debug messages>
+Removed a total of 387 cells.
+
+5.38.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.38.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \timing_top..
+Removed 320 unused cells and 667 unused wires.
+<suppressed ~321 debug messages>
+
+5.38.5. Finished fast OPT passes.
+
+5.39. Executing ICE40_OPT pass (performing simple optimizations).
+
+5.39.1. Running ICE40 specific optimizations.
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) timing_top.$auto$alumacc.cc:495:replace_alu$1623.slice[0].carry: CO=$auto$alumacc.cc:495:replace_alu$1623.BB [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) timing_top.$auto$alumacc.cc:495:replace_alu$1628.slice[0].carry: CO=$auto$alumacc.cc:495:replace_alu$1623.BB [1]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) timing_top.$auto$alumacc.cc:495:replace_alu$1633.slice[0].carry: CO=$auto$alumacc.cc:495:replace_alu$1623.BB [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) timing_top.$auto$alumacc.cc:495:replace_alu$1643.slice[0].carry: CO=\request [46]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) timing_top.$auto$alumacc.cc:495:replace_alu$1648.slice[0].carry: CO=\dut.length [8]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) timing_top.$auto$alumacc.cc:495:replace_alu$1668.slice[0].carry: CO=\request [48]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) timing_top.$auto$alumacc.cc:495:replace_alu$1681.slice[0].carry: CO=\dut.engine.rows [1]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) timing_top.$auto$alumacc.cc:495:replace_alu$1681.slice[8].carry: CO=1'0
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) timing_top.$auto$alumacc.cc:495:replace_alu$1705.slice[0].carry: CO=\dut.engine.tick [1]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) timing_top.$auto$alumacc.cc:495:replace_alu$1705.slice[8].carry: CO=$auto$alumacc.cc:495:replace_alu$1705.C [8]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) timing_top.$auto$alumacc.cc:495:replace_alu$1718.slice[0].carry: CO=\dut.engine.tick [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) timing_top.$auto$alumacc.cc:495:replace_alu$1721.slice[0].carry: CO=\dut.engine.cycles [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) timing_top.$auto$maccmap.cc:240:synth$2415.slice[0].carry: CO=1'0
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) timing_top.$auto$maccmap.cc:240:synth$2614.slice[0].carry: CO=\dut.length [0]
+
+5.39.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+
+5.39.3. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\timing_top'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+5.39.4. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.39.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \timing_top..
+Removed 6 unused cells and 2 unused wires.
+<suppressed ~7 debug messages>
+
+5.39.6. Rerunning OPT passes. (Removed registers in this run.)
+
+5.39.7. Running ICE40 specific optimizations.
+
+5.39.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+
+5.39.9. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\timing_top'.
+Removed a total of 0 cells.
+
+5.39.10. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.39.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \timing_top..
+
+5.39.12. Finished OPT passes. (There is nothing left to do.)
+
+5.40. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+
+5.41. Executing TECHMAP pass (map to technology primitives).
+
+5.41.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/ice40/ff_map.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/ice40/ff_map.v' to AST representation.
+Generating RTLIL representation for module `\$_DFF_N_'.
+Generating RTLIL representation for module `\$_DFF_P_'.
+Generating RTLIL representation for module `\$_DFFE_NP_'.
+Generating RTLIL representation for module `\$_DFFE_PP_'.
+Generating RTLIL representation for module `\$_DFF_NP0_'.
+Generating RTLIL representation for module `\$_DFF_NP1_'.
+Generating RTLIL representation for module `\$_DFF_PP0_'.
+Generating RTLIL representation for module `\$_DFF_PP1_'.
+Generating RTLIL representation for module `\$_DFFE_NP0P_'.
+Generating RTLIL representation for module `\$_DFFE_NP1P_'.
+Generating RTLIL representation for module `\$_DFFE_PP0P_'.
+Generating RTLIL representation for module `\$_DFFE_PP1P_'.
+Generating RTLIL representation for module `\$_SDFF_NP0_'.
+Generating RTLIL representation for module `\$_SDFF_NP1_'.
+Generating RTLIL representation for module `\$_SDFF_PP0_'.
+Generating RTLIL representation for module `\$_SDFF_PP1_'.
+Generating RTLIL representation for module `\$_SDFFCE_NP0P_'.
+Generating RTLIL representation for module `\$_SDFFCE_NP1P_'.
+Generating RTLIL representation for module `\$_SDFFCE_PP0P_'.
+Generating RTLIL representation for module `\$_SDFFCE_PP1P_'.
+Successfully finished Verilog frontend.
+
+5.41.2. Continuing TECHMAP pass.
+Using template \$_SDFF_PP0_ for cells of type $_SDFF_PP0_.
+Using template \$_SDFFCE_PP0P_ for cells of type $_SDFFCE_PP0P_.
+Using template \$_DFF_P_ for cells of type $_DFF_P_.
+Using template \$_SDFFCE_PP1P_ for cells of type $_SDFFCE_PP1P_.
+No more expansions possible.
+<suppressed ~497 debug messages>
+
+5.42. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+
+5.43. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+Mapping timing_top.$auto$alumacc.cc:495:replace_alu$1681.slice[0].carry ($lut).
+Mapping timing_top.$auto$alumacc.cc:495:replace_alu$1681.slice[8].carry ($lut).
+Mapping timing_top.$auto$alumacc.cc:495:replace_alu$1705.slice[0].carry ($lut).
+Mapping timing_top.$auto$alumacc.cc:495:replace_alu$1705.slice[8].carry ($lut).
+Mapping timing_top.$auto$alumacc.cc:495:replace_alu$1718.slice[0].carry ($lut).
+Mapping timing_top.$auto$alumacc.cc:495:replace_alu$1721.slice[0].carry ($lut).
+Mapping timing_top.$auto$maccmap.cc:240:synth$2415.slice[0].carry ($lut).
+
+5.44. Executing ICE40_OPT pass (performing simple optimizations).
+
+5.44.1. Running ICE40 specific optimizations.
+
+5.44.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+<suppressed ~130 debug messages>
+
+5.44.3. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\timing_top'.
+<suppressed ~993 debug messages>
+Removed a total of 331 cells.
+
+5.44.4. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.44.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \timing_top..
+Removed 1 unused cells and 3022 unused wires.
+<suppressed ~2 debug messages>
+
+5.44.6. Rerunning OPT passes. (Removed registers in this run.)
+
+5.44.7. Running ICE40 specific optimizations.
+
+5.44.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+
+5.44.9. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\timing_top'.
+Removed a total of 0 cells.
+
+5.44.10. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.44.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \timing_top..
+
+5.44.12. Finished OPT passes. (There is nothing left to do.)
+
+5.45. Executing TECHMAP pass (map to technology primitives).
+
+5.45.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/ice40/latches_map.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/ice40/latches_map.v' to AST representation.
+Generating RTLIL representation for module `\$_DLATCH_N_'.
+Generating RTLIL representation for module `\$_DLATCH_P_'.
+Successfully finished Verilog frontend.
+
+5.45.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+5.46. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/ice40/abc9_model.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/ice40/abc9_model.v' to AST representation.
+Generating RTLIL representation for module `$__ICE40_CARRY_WRAPPER'.
+Successfully finished Verilog frontend.
+
+5.47. Executing ABC9 pass.
+
+5.47.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+5.47.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+5.47.3. Executing SCC pass (detecting logic loops).
+Found 0 SCCs in module timing_top.
+Found 0 SCCs.
+
+5.47.4. Executing ABC9_OPS pass (helper functions for ABC9).
+
+5.47.5. Executing TECHMAP pass (map to technology primitives).
+
+5.47.5.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+5.47.5.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~129 debug messages>
+
+5.47.6. Executing OPT pass (performing simple optimizations).
+
+5.47.6.1. Executing OPT_EXPR pass (perform const folding).
+
+5.47.6.2. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+5.47.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Removed 0 multiplexer ports.
+
+5.47.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+Performed a total of 0 changes.
+
+5.47.6.5. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+5.47.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.47.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+
+5.47.6.8. Executing OPT_EXPR pass (perform const folding).
+
+5.47.6.9. Finished OPT passes. (There is nothing left to do.)
+
+5.47.7. Executing TECHMAP pass (map to technology primitives).
+
+5.47.7.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/abc9_map.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/abc9_map.v' to AST representation.
+Successfully finished Verilog frontend.
+
+5.47.7.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~2 debug messages>
+
+5.47.8. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/abc9_model.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/abc9_model.v' to AST representation.
+Generating RTLIL representation for module `$__ABC9_DELAY'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__DFF_N__$abc9_flop'.
+Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
+Successfully finished Verilog frontend.
+
+5.47.9. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~1138 debug messages>
+
+5.47.10. Executing ABC9_OPS pass (helper functions for ABC9).
+
+5.47.11. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~2 debug messages>
+
+5.47.12. Executing TECHMAP pass (map to technology primitives).
+
+5.47.12.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+5.47.12.2. Continuing TECHMAP pass.
+Using template $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1 for cells of type $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1.
+Using template $paramod\SB_LUT4\LUT_INIT=16'0110100110010110 for cells of type SB_LUT4.
+Using template SB_CARRY for cells of type SB_CARRY.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_or.
+No more expansions possible.
+<suppressed ~156 debug messages>
+
+5.47.13. Executing OPT pass (performing simple optimizations).
+
+5.47.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+<suppressed ~4 debug messages>
+
+5.47.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\timing_top'.
+<suppressed ~29 debug messages>
+Removed a total of 12 cells.
+
+5.47.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \timing_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+5.47.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \timing_top.
+Performed a total of 0 changes.
+
+5.47.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\timing_top'.
+Removed a total of 0 cells.
+
+5.47.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.47.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \timing_top..
+Removed 0 unused cells and 24 unused wires.
+<suppressed ~1 debug messages>
+
+5.47.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+
+5.47.13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.47.13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \timing_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+5.47.13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \timing_top.
+Performed a total of 0 changes.
+
+5.47.13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\timing_top'.
+Removed a total of 0 cells.
+
+5.47.13.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.47.13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \timing_top..
+
+5.47.13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module timing_top.
+
+5.47.13.16. Finished OPT passes. (There is nothing left to do.)
+
+5.47.14. Executing AIGMAP pass (map logic to AIG).
+Module timing_top: replaced 7 cells with 43 new cells, skipped 11 cells.
+  replaced 2 cell types:
+       2 $_OR_
+       5 $_MUX_
+  not replaced 3 cell types:
+       8 $specify2
+       1 $_NOT_
+       2 $_AND_
+
+5.47.15. Executing AIGMAP pass (map logic to AIG).
+Module timing_top: replaced 582 cells with 3291 new cells, skipped 2474 cells.
+  replaced 3 cell types:
+     261 $_OR_
+     142 $_XOR_
+     179 $_MUX_
+  not replaced 18 cell types:
+       2 $scopeinfo
+     124 $_NOT_
+     344 $_AND_
+      46 SB_DFF
+      92 SB_DFFSR
+     336 SB_DFFESR
+       1 SB_DFFESS
+       4 SB_MAC16
+      64 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000010100001
+     385 $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1
+      64 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000100010010
+       4 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000001100010
+       8 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000100001011
+      44 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000011100000
+       4 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000010000101
+     473 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000011001011
+     475 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000000010101
+       4 $paramod$65b9e5893759870fd62e6b87dc6ba151fdc97e95\SB_RAM40_4K
+
+5.47.15.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+5.47.15.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+5.47.15.3. Executing XAIGER backend.
+<suppressed ~550 debug messages>
+Extracted 1568 AND gates and 6546 wires from module `timing_top' to a netlist network with 607 inputs and 1212 outputs.
+
+5.47.15.4. Executing ABC9_EXE pass (technology mapping using ABC9).
+
+5.47.15.5. Executing ABC9.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_lut <abc-temp-dir>/input.lut 
+ABC: + read_box <abc-temp-dir>/input.box 
+ABC: + &read <abc-temp-dir>/input.xaig 
+ABC: + &ps 
+ABC: <abc-temp-dir>/input : i/o =    607/   1212  and =    1293  lev =   22 (0.37)  mem = 0.12 MB  box = 1521  bb = 1136
+ABC: + &scorr 
+ABC: Warning: The network is combinational.
+ABC: + &sweep 
+ABC: + &dc2 
+ABC: + &dch -f 
+ABC: + &ps 
+ABC: <abc-temp-dir>/input : i/o =    607/   1212  and =    1723  lev =   20 (0.35)  mem = 0.12 MB  ch =  155  box = 1521  bb = 1136
+ABC: cst =       0  cls =    145  lit =     155  unused =    3936  proof =     0
+ABC: + &if -W 250 -v 
+ABC: K = 4. Memory (bytes): Truth =    0. Cut =   52. Obj =  136. Set =  564. CutMin = no
+ABC: Node =    1723.  Ch =   145.  Total mem =    1.23 MB. Peak cut mem =    0.02 MB.
+ABC: P:  Del = 5508.00.  Ar =     479.0.  Edge =     1633.  Cut =     8094.  T =     0.00 sec
+ABC: P:  Del = 5508.00.  Ar =     472.0.  Edge =     1624.  Cut =     8041.  T =     0.00 sec
+ABC: P:  Del = 5508.00.  Ar =     435.0.  Edge =     1396.  Cut =     8266.  T =     0.00 sec
+ABC: F:  Del = 5508.00.  Ar =     396.0.  Edge =     1301.  Cut =     8290.  T =     0.00 sec
+ABC: A:  Del = 5508.00.  Ar =     394.0.  Edge =     1266.  Cut =     8429.  T =     0.00 sec
+ABC: A:  Del = 5508.00.  Ar =     394.0.  Edge =     1266.  Cut =     8464.  T =     0.00 sec
+ABC: Total time =     0.00 sec
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + &mfs 
+ABC: + &ps -l 
+ABC: <abc-temp-dir>/input : i/o =    607/   1212  and =    1559  lev =   13 (0.33)  mem = 0.12 MB  box = 1521  bb = 1136
+ABC: Mapping (K=4)  :  lut =    392  edge =    1254  lev =    7 (0.16)  Boxes are not in a topological order. Switching to level computation without boxes.
+ABC: levB =   13  mem = 0.04 MB
+ABC: LUT = 392 : 2=36 9.2 %  3=242 61.7 %  4=114 29.1 %  Ave = 3.20
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + time 
+ABC: elapse: 0.11 seconds, total: 0.11 seconds
+
+5.47.15.6. Executing AIGER frontend.
+<suppressed ~3650 debug messages>
+Removed 2564 unused cells and 9453 unused wires.
+
+5.47.15.7. Executing ABC9_OPS pass (helper functions for ABC9).
+ABC RESULTS:              $lut cells:      418
+ABC RESULTS:   $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1 cells:      385
+ABC RESULTS:           input signals:       43
+ABC RESULTS:          output signals:     1152
+Removing temp directory.
+
+5.47.16. Executing TECHMAP pass (map to technology primitives).
+
+5.47.16.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/abc9_unmap.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/abc9_unmap.v' to AST representation.
+Generating RTLIL representation for module `\$__DFF_x__$abc9_flop'.
+Generating RTLIL representation for module `\$__ABC9_SCC_BREAKER'.
+Successfully finished Verilog frontend.
+
+5.47.16.2. Continuing TECHMAP pass.
+Using template $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1 for cells of type $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1.
+Using template $paramod$65b9e5893759870fd62e6b87dc6ba151fdc97e95\SB_RAM40_4K for cells of type $paramod$65b9e5893759870fd62e6b87dc6ba151fdc97e95\SB_RAM40_4K.
+No more expansions possible.
+<suppressed ~396 debug messages>
+
+5.48. Executing ICE40_WRAPCARRY pass (wrap carries).
+
+5.49. Executing TECHMAP pass (map to technology primitives).
+
+5.49.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/ice40/ff_map.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/ice40/ff_map.v' to AST representation.
+Generating RTLIL representation for module `\$_DFF_N_'.
+Generating RTLIL representation for module `\$_DFF_P_'.
+Generating RTLIL representation for module `\$_DFFE_NP_'.
+Generating RTLIL representation for module `\$_DFFE_PP_'.
+Generating RTLIL representation for module `\$_DFF_NP0_'.
+Generating RTLIL representation for module `\$_DFF_NP1_'.
+Generating RTLIL representation for module `\$_DFF_PP0_'.
+Generating RTLIL representation for module `\$_DFF_PP1_'.
+Generating RTLIL representation for module `\$_DFFE_NP0P_'.
+Generating RTLIL representation for module `\$_DFFE_NP1P_'.
+Generating RTLIL representation for module `\$_DFFE_PP0P_'.
+Generating RTLIL representation for module `\$_DFFE_PP1P_'.
+Generating RTLIL representation for module `\$_SDFF_NP0_'.
+Generating RTLIL representation for module `\$_SDFF_NP1_'.
+Generating RTLIL representation for module `\$_SDFF_PP0_'.
+Generating RTLIL representation for module `\$_SDFF_PP1_'.
+Generating RTLIL representation for module `\$_SDFFCE_NP0P_'.
+Generating RTLIL representation for module `\$_SDFFCE_NP1P_'.
+Generating RTLIL representation for module `\$_SDFFCE_PP0P_'.
+Generating RTLIL representation for module `\$_SDFFCE_PP1P_'.
+Successfully finished Verilog frontend.
+
+5.49.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~22 debug messages>
+Removed 316 unused cells and 9499 unused wires.
+
+5.50. Executing OPT_LUT pass (optimize LUTs).
+Discovering LUTs.
+Number of LUTs:      639
+  1-LUT               26
+  2-LUT               39
+  3-LUT              460
+  4-LUT              114
+  with \SB_CARRY    (#0)  213
+  with \SB_CARRY    (#1)  212
+
+Eliminating LUTs.
+Number of LUTs:      639
+  1-LUT               26
+  2-LUT               39
+  3-LUT              460
+  4-LUT              114
+  with \SB_CARRY    (#0)  213
+  with \SB_CARRY    (#1)  212
+
+Combining LUTs.
+Number of LUTs:      638
+  1-LUT               26
+  2-LUT               38
+  3-LUT              459
+  4-LUT              115
+  with \SB_CARRY    (#0)  213
+  with \SB_CARRY    (#1)  212
+
+Eliminated 0 LUTs.
+Combined 1 LUTs.
+<suppressed ~4595 debug messages>
+
+5.51. Executing TECHMAP pass (map to technology primitives).
+
+5.51.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/ice40/cells_map.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/ice40/cells_map.v' to AST representation.
+Generating RTLIL representation for module `\$lut'.
+Successfully finished Verilog frontend.
+
+5.51.2. Continuing TECHMAP pass.
+Using template $paramod$fd904e9e35cfd343a9df248824bd3f1408724879\$lut for cells of type $lut.
+Using template $paramod$2d07c1a6c53c7b878509360922c4fa5ebedc3011\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11101000 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01101001 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10001110 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0010 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00110001 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10010000 for cells of type $lut.
+Using template $paramod$658b9ed803f0d3d335616d3858b53e0a2522f1e8\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0001 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01000000 for cells of type $lut.
+Using template $paramod$571404c0889eaf57f492cb5e37f8acb5df5852f9\$lut for cells of type $lut.
+Using template $paramod$6e238df02989b317f10820a22773676e71120644\$lut for cells of type $lut.
+Using template $paramod$272652f6c6fbe9a75eff76e45cc7e2788835518b\$lut for cells of type $lut.
+Using template $paramod$364c9ffbffac467d60dfec81bba4e18476c15602\$lut for cells of type $lut.
+Using template $paramod$873c285bdccf0ac2b60d2304ea5cd14bf211d2a6\$lut for cells of type $lut.
+Using template $paramod$097592bb16245531f0716c5ddb18d7090f9c7d9d\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1000 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11011000 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10111000 for cells of type $lut.
+Using template $paramod$620586420e818d3afa7e5b51fcf19f5c6ea83ad4\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10000000 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010000 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10000100 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0100 for cells of type $lut.
+Using template $paramod$f9e6b8c8bbaa4b164a91075c553341d15958d0ba\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001000 for cells of type $lut.
+Using template $paramod$4bf0340e251e6b71bc0d5237b346c714f1b8119e\$lut for cells of type $lut.
+Using template $paramod$bff60da521de773f8caf46fbc0845c3d7d3e2310\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10111010 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1101 for cells of type $lut.
+Using template $paramod$95647f061a452a57330090c74bbb5ab75f7ee34a\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10010110 for cells of type $lut.
+Using template $paramod$595b4955041ceff09e28d600fe79275c24ba9878\$lut for cells of type $lut.
+Using template $paramod$69f20e0703606f2ffd2ee27cd26f815bd5eeb6e9\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1110 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11101010 for cells of type $lut.
+Using template $paramod$c900d4d55bf91b52572a196f6d5213204a6eb199\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1011 for cells of type $lut.
+Using template $paramod$da8506f47f742e881b922814186ffb6479b7a435\$lut for cells of type $lut.
+Using template $paramod$df196ed0a1da5c4a58c5e08a1dac304fd3fccaab\$lut for cells of type $lut.
+Using template $paramod$86d1a43c2f1d620ff2cef866448dd1258c868fad\$lut for cells of type $lut.
+Using template $paramod$800ad51c173ef1531dc8c2197ac409be85e8cb0a\$lut for cells of type $lut.
+Using template $paramod$ba7c22fadfbf9ee7abcb895a21403114111dd201\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10101110 for cells of type $lut.
+Using template $paramod$f8f63b209b7230e81958663ff24fef1613156af7\$lut for cells of type $lut.
+Using template $paramod$bba54c1ef87367812b4c15f4aed5ac70773df775\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00101010 for cells of type $lut.
+Using template $paramod$e85b6eba0dacefc5f73f8748159b8b9599212afc\$lut for cells of type $lut.
+Using template $paramod$30305e55a780880b9c824fe3509a4d981acb0f2b\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00100000 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000001\LUT=2'01 for cells of type $lut.
+No more expansions possible.
+<suppressed ~1317 debug messages>
+Removed 0 unused cells and 1322 unused wires.
+
+5.52. Executing AUTONAME pass.
+Renamed 26698 objects in module timing_top (152 iterations).
+<suppressed ~2451 debug messages>
+
+5.53. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `timing_top'. Setting top module to timing_top.
+
+5.53.1. Analyzing design hierarchy..
+Top module:  \timing_top
+
+5.53.2. Analyzing design hierarchy..
+Top module:  \timing_top
+Removed 0 unused modules.
+
+5.54. Printing statistics.
+
+=== timing_top ===
+
+   Number of wires:               1015
+   Number of wire bits:           2494
+   Number of public wires:        1015
+   Number of public wire bits:    2494
+   Number of ports:                  5
+   Number of port bits:              5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1500
+     $scopeinfo                      2
+     SB_CARRY                      377
+     SB_DFF                         46
+     SB_DFFESR                     336
+     SB_DFFESS                       1
+     SB_DFFSR                       92
+     SB_LUT4                       638
+     SB_MAC16                        4
+     SB_RAM40_4K                     4
+
+5.55. Executing CHECK pass (checking for obvious problems).
+Checking module timing_top...
+Found and reported 0 problems.
+
+5.56. Executing JSON backend.
+
+6. Executing CHECK pass (checking for obvious problems).
+Checking module timing_top...
+Found and reported 0 problems.
+
+End of script. Logfile hash: fe77c877c2, CPU: user 1.23s system 0.02s, MEM: 51.36 MB peak
+Yosys 0.55 (git sha1 60f126cd00c94892782470192d6c9f7abebe7c05, clang++ 17.0.0 -fPIC -O3)
+Time spent: 25% 12x techmap (0 sec), 20% 25x read_verilog (0 sec), ...

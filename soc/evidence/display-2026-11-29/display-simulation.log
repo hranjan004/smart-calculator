@@ -1,0 +1,15 @@
+
+DISPLAY BOOT lanes=8
+JOB len=64 acc=-28585 sw=-28585 kernel=11 load=1612 swcyc=16524 OK
+K:1
+K:0
+K:0
+K:A
+JOB len=100 acc=-63453 sw=-63453 kernel=16 load=2476 swcyc=25546 OK
+K:D
+WORST len=256 acc=4194304 sw=4194304 kernel=35 load=6220 swcyc=82455 OK
+K:B
+SELFTEST pass=34 fail=0
+
+DISPLAY_PASS presses=6 frames=14
+tests/display_tb.v:92: $finish called at 234618501933 (1ps)

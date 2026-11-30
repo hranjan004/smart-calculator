@@ -1,0 +1,36 @@
+   6.030 
+   6.030 DISPLAY BOOT lanes=8
+   6.030 JOB len=64 acc=-28585 sw=-28585 kernel=11 load=1612 swcyc=16524 OK
+   7.038 ALIVE frames=60
+   8.030 ALIVE frames=120
+   9.038 ALIVE frames=180
+  10.030 ALIVE frames=239
+  11.038 ALIVE frames=299
+  12.030 ALIVE frames=359
+  13.038 ALIVE frames=419
+  14.030 ALIVE frames=479
+  15.038 ALIVE frames=539
+  16.030 ALIVE frames=598
+  17.038 ALIVE frames=658
+  18.045 ALIVE frames=718
+  19.037 ALIVE frames=778
+  20.045 ALIVE frames=838
+  21.037 ALIVE frames=898
+  22.045 ALIVE frames=957
+  23.037 ALIVE frames=1017
+  24.045 ALIVE frames=1077
+  25.037 ALIVE frames=1137
+  26.045 ALIVE frames=1197
+  28.045 ALIVE frames=1316
+  29.037 ALIVE frames=1376
+  30.045 ALIVE frames=1436
+  31.037 ALIVE frames=1496
+  32.045 ALIVE frames=1556
+  33.037 ALIVE frames=1616
+  34.045 ALIVE frames=1675
+  36.045 ALIVE frames=1795
+  37.037 ALIVE frames=1855
+  39.037 ALIVE frames=1975
+  40.045 ALIVE frames=2034
+  41.037 ALIVE frames=2094
+  42.044 ALIVE frames=2154

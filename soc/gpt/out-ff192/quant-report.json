@@ -1,0 +1,80 @@
+{
+  "params_float": 86272,
+  "cfg": {
+    "d": 64,
+    "heads": 4,
+    "layers": 2,
+    "ff": 192,
+    "ctx": 18,
+    "vocab": 24
+  },
+  "calibration_max": [
+    [
+      2.5400825760428085,
+      4.80549138106222
+    ],
+    [
+      4.1311493806617845,
+      8.411420498103503
+    ]
+  ],
+  "s_attn": [
+    3,
+    4
+  ],
+  "s_gelu": [
+    4,
+    5
+  ],
+  "float_teacher_forced_wrong": 0,
+  "int8_exhaustive_correct": 190090,
+  "cases": 190090,
+  "per_op": {
+    "+": {
+      "cases": 117130,
+      "wrong": 0
+    },
+    "-": {
+      "cases": 65536,
+      "wrong": 0
+    },
+    "*": {
+      "cases": 2560,
+      "wrong": 0
+    },
+    "<": {
+      "cases": 2048,
+      "wrong": 0
+    },
+    ">": {
+      "cases": 2048,
+      "wrong": 0
+    },
+    "P": {
+      "cases": 256,
+      "wrong": 0
+    },
+    "E": {
+      "cases": 256,
+      "wrong": 0
+    },
+    "O": {
+      "cases": 256,
+      "wrong": 0
+    }
+  },
+  "examples_wrong": {},
+  "int8_model_sha256": "566f7b08883e57bea86e8affcd094ba8bbb2198224fc06ee7146e39afb43fef3",
+  "composite": {
+    "multiply_0_255_x_0_255": {
+      "cases": 65536,
+      "wrong": 0,
+      "examples": []
+    },
+    "primes_between_all_intervals": {
+      "cases": 32896,
+      "wrong": 0
+    }
+  },
+  "provenance": "host numpy integer reference; exhaustive over all supported inputs"
+}

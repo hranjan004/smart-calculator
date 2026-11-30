@@ -1,0 +1,3 @@
+{"float_teacher_forced_wrong": 0, "int8_exhaustive_correct": 190090, "cases": 190090, "s_attn": [3, 4], "s_gelu": [4, 5], "composite": {"multiply_0_255_x_0_255": {"cases": 65536, "wrong": 0, "examples": []}, "primes_between_all_intervals": {"cases": 32896, "wrong": 0}}} 
+per op {'+': 0, '-': 0, '*': 0, '<': 0, '>': 0, 'P': 0, 'E': 0, 'O': 0} 
+export bytes ~ 97216

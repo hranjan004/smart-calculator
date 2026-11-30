@@ -1,0 +1,134 @@
+params 69632  cases 140544
+step 500 loss 0.5950 lr 2.00e-03 26s
+step 1000 loss 0.2040 lr 2.00e-03 52s
+step 1500 loss 0.1542 lr 2.00e-03 78s
+step 2000 loss 0.0805 lr 1.99e-03 104s
+step 2500 loss 0.0604 lr 1.99e-03 131s
+step 3000 loss 0.0523 lr 1.99e-03 162s
+step 3500 loss 0.0447 lr 1.98e-03 193s
+step 4000 loss 0.0460 lr 1.98e-03 223s
+step 4500 loss 0.0416 lr 1.97e-03 253s
+step 5000 loss 0.0308 lr 1.97e-03 280s
+  exhaustive: 138102/140544 correct; wrong by op {'+': 185, '-': 796, '*': 503, '<': 808, '>': 149, 'L': 1}
+step 5500 loss 0.0257 lr 1.96e-03 324s
+step 6000 loss 0.0323 lr 1.95e-03 350s
+step 6500 loss 0.0208 lr 1.94e-03 377s
+step 7000 loss 0.0149 lr 1.93e-03 403s
+step 7500 loss 0.0112 lr 1.92e-03 434s
+step 8000 loss 0.0193 lr 1.91e-03 462s
+step 8500 loss 0.0219 lr 1.90e-03 490s
+step 9000 loss 0.0113 lr 1.89e-03 517s
+step 9500 loss 0.0117 lr 1.88e-03 542s
+step 10000 loss 0.0111 lr 1.87e-03 568s
+  exhaustive: 138866/140544 correct; wrong by op {'+': 48, '-': 1046, '*': 94, '<': 406, '>': 77, 'E': 1, 'O': 1, 'P': 5}
+step 10500 loss 0.0054 lr 1.85e-03 610s
+step 11000 loss 0.0055 lr 1.84e-03 636s
+step 11500 loss 0.0028 lr 1.82e-03 663s
+step 12000 loss 0.0065 lr 1.81e-03 691s
+step 12500 loss 0.0093 lr 1.79e-03 720s
+step 13000 loss 0.0085 lr 1.78e-03 751s
+step 13500 loss 0.0113 lr 1.76e-03 780s
+step 14000 loss 0.0060 lr 1.74e-03 810s
+step 14500 loss 0.0032 lr 1.73e-03 839s
+step 15000 loss 0.0059 lr 1.71e-03 874s
+  exhaustive: 139102/140544 correct; wrong by op {'+': 512, '-': 634, '*': 88, '<': 130, '>': 71, 'P': 4, 'L': 2, 'U': 1}
+step 15500 loss 0.0017 lr 1.69e-03 923s
+step 16000 loss 0.0082 lr 1.67e-03 952s
+step 16500 loss 0.0028 lr 1.65e-03 981s
+step 17000 loss 0.0038 lr 1.63e-03 1007s
+step 17500 loss 0.0044 lr 1.61e-03 1038s
+step 18000 loss 0.0023 lr 1.59e-03 1067s
+step 18500 loss 0.0059 lr 1.57e-03 1094s
+step 19000 loss 0.0025 lr 1.54e-03 1120s
+step 19500 loss 0.0019 lr 1.52e-03 1147s
+step 20000 loss 0.0024 lr 1.50e-03 1174s
+  exhaustive: 140157/140544 correct; wrong by op {'+': 6, '-': 280, '*': 20, '<': 77, '>': 3, 'L': 1}
+step 20500 loss 0.0032 lr 1.48e-03 1221s
+step 21000 loss 0.0018 lr 1.45e-03 1250s
+step 21500 loss 0.0037 lr 1.43e-03 1280s
+step 22000 loss 0.0017 lr 1.41e-03 1311s
+step 22500 loss 0.0014 lr 1.38e-03 1342s
+step 23000 loss 0.0004 lr 1.36e-03 1372s
+step 23500 loss 0.0026 lr 1.33e-03 1401s
+step 24000 loss 0.0009 lr 1.31e-03 1431s
+step 24500 loss 0.0008 lr 1.28e-03 1460s
+step 25000 loss 0.0040 lr 1.26e-03 1488s
+  exhaustive: 140083/140544 correct; wrong by op {'+': 6, '-': 357, '*': 47, '<': 49, '>': 1, 'L': 1}
+step 25500 loss 0.0008 lr 1.23e-03 1534s
+step 26000 loss 0.0018 lr 1.21e-03 1564s
+step 26500 loss 0.0014 lr 1.18e-03 1593s
+step 27000 loss 0.0053 lr 1.16e-03 1623s
+step 27500 loss 0.0043 lr 1.13e-03 1652s
+step 28000 loss 0.0004 lr 1.10e-03 1681s
+step 28500 loss 0.0010 lr 1.08e-03 1711s
+step 29000 loss 0.0006 lr 1.05e-03 1740s
+step 29500 loss 0.0024 lr 1.03e-03 1772s
+step 30000 loss 0.0011 lr 1.00e-03 1800s
+  exhaustive: 140475/140544 correct; wrong by op {'-': 41, '*': 12, '<': 13, '>': 3}
+step 30500 loss 0.0050 lr 9.74e-04 1844s
+step 31000 loss 0.0009 lr 9.48e-04 1871s
+step 31500 loss 0.0002 lr 9.22e-04 1898s
+step 32000 loss 0.0001 lr 8.95e-04 1925s
+step 32500 loss 0.0014 lr 8.69e-04 1954s
+step 33000 loss 0.0001 lr 8.44e-04 1986s
+step 33500 loss 0.0003 lr 8.18e-04 2015s
+step 34000 loss 0.0000 lr 7.92e-04 2044s
+step 34500 loss 0.0005 lr 7.67e-04 2073s
+step 35000 loss 0.0001 lr 7.41e-04 2102s
+  exhaustive: 140450/140544 correct; wrong by op {'-': 57, '*': 20, '<': 17}
+step 35500 loss 0.0056 lr 7.16e-04 2150s
+step 36000 loss 0.0005 lr 6.91e-04 2178s
+step 36500 loss 0.0000 lr 6.66e-04 2207s
+step 37000 loss 0.0005 lr 6.42e-04 2239s
+step 37500 loss 0.0001 lr 6.17e-04 2268s
+step 38000 loss 0.0000 lr 5.93e-04 2297s
+step 38500 loss 0.0000 lr 5.69e-04 2326s
+step 39000 loss 0.0000 lr 5.46e-04 2355s
+step 39500 loss 0.0001 lr 5.23e-04 2385s
+step 40000 loss 0.0000 lr 5.00e-04 2415s
+  exhaustive: 140527/140544 correct; wrong by op {'-': 3, '<': 1, '>': 13}
+step 40500 loss 0.0002 lr 4.78e-04 2459s
+step 41000 loss 0.0000 lr 4.55e-04 2486s
+step 41500 loss 0.0000 lr 4.34e-04 2516s
+step 42000 loss 0.0000 lr 4.12e-04 2546s
+step 42500 loss 0.0000 lr 3.91e-04 2576s
+step 43000 loss 0.0000 lr 3.71e-04 2600s
+step 43500 loss 0.0000 lr 3.51e-04 2625s
+step 44000 loss 0.0000 lr 3.31e-04 2649s
+step 44500 loss 0.0000 lr 3.12e-04 2676s
+step 45000 loss 0.0000 lr 2.93e-04 2700s
+  exhaustive: 140544/140544 correct; wrong by op {}
+step 45500 loss 0.0000 lr 2.75e-04 2741s
+step 46000 loss 0.0000 lr 2.57e-04 2770s
+step 46500 loss 0.0000 lr 2.40e-04 2792s
+step 47000 loss 0.0001 lr 2.23e-04 2813s
+step 47500 loss 0.0000 lr 2.07e-04 2835s
+step 48000 loss 0.0000 lr 1.91e-04 2856s
+step 48500 loss 0.0000 lr 1.76e-04 2878s
+step 49000 loss 0.0000 lr 1.61e-04 2900s
+step 49500 loss 0.0000 lr 1.47e-04 2921s
+step 50000 loss 0.0000 lr 1.34e-04 2943s
+  exhaustive: 140544/140544 correct; wrong by op {}
+step 50500 loss 0.0000 lr 1.21e-04 2978s
+step 51000 loss 0.0000 lr 1.09e-04 3000s
+step 51500 loss 0.0000 lr 9.74e-05 3025s
+step 52000 loss 0.0000 lr 8.65e-05 3048s
+step 52500 loss 0.0000 lr 7.61e-05 3070s
+step 53000 loss 0.0000 lr 6.64e-05 3091s
+step 53500 loss 0.0000 lr 5.74e-05 3112s
+step 54000 loss 0.0000 lr 4.89e-05 3133s
+step 54500 loss 0.0000 lr 4.12e-05 3154s
+step 55000 loss 0.0000 lr 3.41e-05 3176s
+  exhaustive: 140544/140544 correct; wrong by op {}
+step 55500 loss 0.0000 lr 2.76e-05 3208s
+step 56000 loss 0.0000 lr 2.19e-05 3229s
+step 56500 loss 0.0000 lr 1.67e-05 3250s
+step 57000 loss 0.0000 lr 1.23e-05 3271s
+step 57500 loss 0.0000 lr 8.56e-06 3292s
+step 58000 loss 0.0000 lr 5.48e-06 3314s
+step 58500 loss 0.0000 lr 3.08e-06 3337s
+step 59000 loss 0.0000 lr 1.37e-06 3359s
+step 59500 loss 0.0000 lr 3.43e-07 3382s
+step 60000 loss 0.0000 lr 0.00e+00 3399s
+  exhaustive: 140544/140544 correct; wrong by op {}
+saved runs/B-L2-ff128-60k/model.npz

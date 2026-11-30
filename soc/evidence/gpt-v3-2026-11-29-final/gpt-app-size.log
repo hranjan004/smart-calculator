@@ -1,0 +1,12 @@
+build/gpt/app.elf  :
+section               size         addr
+.text                16808   1073741824
+.rodata             100832   1073758632
+.data                    4   1073859464
+.bss                  8832   1073859468
+.ebr                  5608         2048
+.riscv.attributes       42            0
+.comment                47            0
+Total               132173
+
+

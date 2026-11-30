@@ -1,0 +1,1 @@
+12 hardware GPT queries; 12 identical to the host integer reference; 12 matched the ALU

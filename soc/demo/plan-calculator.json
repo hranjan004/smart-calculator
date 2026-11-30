@@ -1,0 +1,481 @@
+[
+{
+"seg": "01-number-entry",
+"key": "4",
+"cap": "keypad 4: first number"
+},
+{
+"seg": "01-number-entry",
+"key": "2",
+"cap": "keypad 2: first number"
+},
+{
+"seg": "01-number-entry",
+"key": "9",
+"cap": "keypad 9: first number"
+},
+{
+"seg": "01-number-entry",
+"key": "4",
+"cap": "keypad 4: first number"
+},
+{
+"seg": "01-number-entry",
+"key": "9",
+"cap": "keypad 9: first number"
+},
+{
+"seg": "01-number-entry",
+"key": "6",
+"cap": "keypad 6: first number"
+},
+{
+"seg": "01-number-entry",
+"key": "7",
+"cap": "keypad 7: first number"
+},
+{
+"seg": "01-number-entry",
+"key": "2",
+"cap": "keypad 2: first number"
+},
+{
+"seg": "01-number-entry",
+"key": "9",
+"cap": "keypad 9: first number"
+},
+{
+"seg": "01-number-entry",
+"key": "9",
+"cap": "keypad 9: one digit too many"
+},
+{
+"seg": "01-number-entry",
+"key": "B",
+"cap": "keypad B: backspace"
+},
+{
+"seg": "01-number-entry",
+"hold": 0.6
+},
+{
+"seg": "01-number-entry",
+"key": "5",
+"cap": "keypad 5: 4,294,967,295 = 2^32-1"
+},
+{
+"seg": "01-number-entry",
+"key": "D",
+"cap": "keypad D: accept, ask for 2nd number"
+},
+{
+"seg": "01-number-entry",
+"hold": 1.0
+},
+{
+"seg": "01-number-entry",
+"key": "1",
+"cap": "keypad 1: second number"
+},
+{
+"seg": "01-number-entry",
+"key": "7",
+"cap": "keypad 7: second number = 17"
+},
+{
+"seg": "01-number-entry",
+"key": "D",
+"cap": "keypad D: accept, command menu"
+},
+{
+"seg": "01-number-entry",
+"hold": 2.0
+},
+{
+"seg": "02-arithmetic",
+"key": "1",
+"cap": "keypad 1: ADD (64-bit, carry)"
+},
+{
+"seg": "02-arithmetic",
+"hold": 1.6
+},
+{
+"seg": "02-arithmetic",
+"key": "2",
+"cap": "keypad 2: SUBTRACT (signed, borrow)"
+},
+{
+"seg": "02-arithmetic",
+"hold": 1.6
+},
+{
+"seg": "02-arithmetic",
+"key": "3",
+"cap": "keypad 3: MULTIPLY (64-bit product)"
+},
+{
+"seg": "02-arithmetic",
+"hold": 1.6
+},
+{
+"seg": "02-arithmetic",
+"key": "4",
+"cap": "keypad 4: DIVIDE / MODULO"
+},
+{
+"seg": "02-arithmetic",
+"hold": 1.6
+},
+{
+"seg": "02-arithmetic",
+"key": "5",
+"cap": "keypad 5: SHIFT LEFT by 17"
+},
+{
+"seg": "02-arithmetic",
+"hold": 1.6
+},
+{
+"seg": "02-arithmetic",
+"key": "6",
+"cap": "keypad 6: SHIFT RIGHT by 17"
+},
+{
+"seg": "02-arithmetic",
+"hold": 1.6
+},
+{
+"seg": "02-arithmetic",
+"key": "0",
+"cap": "keypad 0: SWAP A and B"
+},
+{
+"seg": "02-arithmetic",
+"hold": 1.6
+},
+{
+"seg": "02-arithmetic",
+"key": "2",
+"cap": "keypad 2: SUBTRACT again (underflow)"
+},
+{
+"seg": "02-arithmetic",
+"hold": 1.6
+},
+{
+"seg": "02-arithmetic",
+"key": "C",
+"cap": "keypad C: new numbers"
+},
+{
+"seg": "02-arithmetic",
+"key": "1",
+"cap": "keypad 1"
+},
+{
+"seg": "02-arithmetic",
+"key": "0",
+"cap": "keypad 0: A = 10"
+},
+{
+"seg": "02-arithmetic",
+"key": "D",
+"cap": "keypad D: accept"
+},
+{
+"seg": "02-arithmetic",
+"key": "0",
+"cap": "keypad 0: B = 0"
+},
+{
+"seg": "02-arithmetic",
+"key": "D",
+"cap": "keypad D: accept"
+},
+{
+"seg": "02-arithmetic",
+"key": "4",
+"cap": "keypad 4: DIVIDE by zero detected"
+},
+{
+"seg": "02-arithmetic",
+"hold": 2.0
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"key": "C",
+"cap": "keypad C: new numbers"
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"key": "1",
+"cap": "keypad 1: A = 100"
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"key": "0",
+"cap": "keypad 0: A = 100"
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"key": "0",
+"cap": "keypad 0: A = 100"
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"key": "D",
+"cap": "keypad D: accept (next prime suggested)"
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"key": "2",
+"cap": "keypad 2: B = 200"
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"key": "0",
+"cap": "keypad 0: B = 200"
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"key": "0",
+"cap": "keypad 0: B = 200"
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"key": "D",
+"cap": "keypad D: accept"
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"key": "7",
+"cap": "keypad 7: PRIMES BETWEEN 100 and 200"
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"hold": 2.0
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"key": "8",
+"cap": "keypad 8: OVERFLOW / UNDERFLOW table"
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"hold": 2.0
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"key": "9",
+"cap": "keypad 9: BITWISE AND OR XOR NOT"
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"hold": 2.0
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"key": "E",
+"cap": "keypad E: SUGGEST next even/odd/prime"
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"hold": 2.0
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"key": "B",
+"cap": "keypad B: edit second number"
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"key": "B",
+"cap": "keypad B: backspace"
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"key": "B",
+"cap": "keypad B: backspace"
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"key": "5",
+"cap": "keypad 5"
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"key": "0",
+"cap": "keypad 0: B = 250"
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"key": "D",
+"cap": "keypad D: accept"
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"key": "7",
+"cap": "keypad 7: PRIMES BETWEEN 100 and 250"
+},
+{
+"seg": "03-primes-overflow-bitwise",
+"hold": 2.2
+},
+{
+"seg": "04-ask-gpt",
+"key": "C",
+"cap": "keypad C: new numbers"
+},
+{
+"seg": "04-ask-gpt",
+"key": "1",
+"cap": "keypad 1: A = 123"
+},
+{
+"seg": "04-ask-gpt",
+"key": "2",
+"cap": "keypad 2: A = 123"
+},
+{
+"seg": "04-ask-gpt",
+"key": "3",
+"cap": "keypad 3: A = 123"
+},
+{
+"seg": "04-ask-gpt",
+"key": "D",
+"cap": "keypad D: accept"
+},
+{
+"seg": "04-ask-gpt",
+"key": "4",
+"cap": "keypad 4: B = 45"
+},
+{
+"seg": "04-ask-gpt",
+"key": "5",
+"cap": "keypad 5: B = 45"
+},
+{
+"seg": "04-ask-gpt",
+"key": "D",
+"cap": "keypad D: accept"
+},
+{
+"seg": "04-ask-gpt",
+"key": "3",
+"cap": "keypad 3: MULTIPLY on the CPU"
+},
+{
+"seg": "04-ask-gpt",
+"hold": 1.2
+},
+{
+"seg": "04-ask-gpt",
+"key": "A",
+"cap": "keypad A: ASK GPT, long multiplication"
+},
+{
+"seg": "04-ask-gpt",
+"hold": 2.2
+},
+{
+"seg": "04-ask-gpt",
+"key": "2",
+"cap": "keypad 2: SUBTRACT on the CPU"
+},
+{
+"seg": "04-ask-gpt",
+"hold": 1.0
+},
+{
+"seg": "04-ask-gpt",
+"key": "A",
+"cap": "keypad A: ASK GPT to subtract"
+},
+{
+"seg": "04-ask-gpt",
+"hold": 2.2
+},
+{
+"seg": "04-ask-gpt",
+"key": "E",
+"cap": "keypad E: SUGGEST on the CPU"
+},
+{
+"seg": "04-ask-gpt",
+"hold": 1.0
+},
+{
+"seg": "04-ask-gpt",
+"key": "A",
+"cap": "keypad A: ASK GPT for the next prime"
+},
+{
+"seg": "04-ask-gpt",
+"hold": 2.2
+},
+{
+"seg": "04-ask-gpt",
+"key": "C",
+"cap": "keypad C: new numbers"
+},
+{
+"seg": "04-ask-gpt",
+"key": "2",
+"cap": "keypad 2"
+},
+{
+"seg": "04-ask-gpt",
+"key": "0",
+"cap": "keypad 0"
+},
+{
+"seg": "04-ask-gpt",
+"key": "0",
+"cap": "keypad 0: A = 200"
+},
+{
+"seg": "04-ask-gpt",
+"key": "D",
+"cap": "keypad D: accept"
+},
+{
+"seg": "04-ask-gpt",
+"key": "3",
+"cap": "keypad 3: B = 3"
+},
+{
+"seg": "04-ask-gpt",
+"key": "D",
+"cap": "keypad D: accept"
+},
+{
+"seg": "04-ask-gpt",
+"key": "5",
+"cap": "keypad 5: SHIFT LEFT on the CPU"
+},
+{
+"seg": "04-ask-gpt",
+"hold": 1.0
+},
+{
+"seg": "04-ask-gpt",
+"key": "A",
+"cap": "keypad A: ASK GPT to shift left"
+},
+{
+"seg": "04-ask-gpt",
+"hold": 2.2
+},
+{
+"seg": "05-gpt-self-test",
+"key": "D",
+"cap": "keypad D: GPT SELF-TEST (8 prompts)"
+},
+{
+"seg": "05-gpt-self-test",
+"hold": 3.0
+}
+]

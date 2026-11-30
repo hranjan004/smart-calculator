@@ -1,0 +1,1 @@
+RESTORE VERIFIED (read-back identical, cdone high)

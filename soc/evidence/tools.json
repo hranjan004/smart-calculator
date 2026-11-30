@@ -1,0 +1,8 @@
+{
+  "python": "Python 3.14.7",
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "yosys": "Yosys 0.55 (git sha1 60f126cd00c94892782470192d6c9f7abebe7c05, clang++ 17.0.0 -fPIC -O3)",
+  "nextpnr": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version )",
+  "gcc": "riscv32-esp-elf-gcc 14.2.0 (esp-14.2.0_20260121)",
+  "client_date": "2026-11-16"
+}

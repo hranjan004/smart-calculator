@@ -1,0 +1,481 @@
+Info: constrained 'clk' to bel 'X12/Y31/io1'
+Info: constrained 'rst_n' to bel 'X16/Y0/io0'
+Info: constrained 'usb_rx' to bel 'X13/Y0/io1'
+Info: constrained 'usb_tx' to bel 'X15/Y0/io0'
+Info: constrained 'led_r_n' to bel 'X17/Y0/io0'
+Info: constrained 'led_g_n' to bel 'X13/Y31/io0'
+Info: constrained 'dvi_r[3]' to bel 'X9/Y0/io0'
+Info: constrained 'dvi_r[2]' to bel 'X9/Y0/io1'
+Info: constrained 'dvi_r[1]' to bel 'X8/Y0/io0'
+Info: constrained 'dvi_r[0]' to bel 'X7/Y0/io0'
+Info: constrained 'dvi_g[3]' to bel 'X6/Y0/io0'
+Info: constrained 'dvi_g[2]' to bel 'X5/Y0/io0'
+Info: constrained 'dvi_g[1]' to bel 'X7/Y0/io1'
+Info: constrained 'dvi_g[0]' to bel 'X6/Y0/io1'
+Info: constrained 'dvi_b[3]' to bel 'X9/Y31/io0'
+Info: constrained 'dvi_b[2]' to bel 'X8/Y31/io0'
+Info: constrained 'dvi_b[1]' to bel 'X9/Y31/io1'
+Info: constrained 'dvi_b[0]' to bel 'X13/Y31/io1'
+Info: constrained 'dvi_clk' to bel 'X8/Y31/io1'
+Info: constrained 'dvi_hs' to bel 'X16/Y31/io1'
+Info: constrained 'dvi_vs' to bel 'X17/Y31/io0'
+Info: constrained 'dvi_de' to bel 'X16/Y31/io0'
+Info: constrained 'kypd_col[3]' to bel 'X18/Y31/io1'
+Info: constrained 'kypd_col[2]' to bel 'X19/Y31/io1'
+Info: constrained 'kypd_col[1]' to bel 'X18/Y0/io1'
+Info: constrained 'kypd_col[0]' to bel 'X21/Y0/io1'
+Info: constrained 'kypd_row[3]' to bel 'X18/Y31/io0'
+Info: constrained 'kypd_row[2]' to bel 'X19/Y31/io0'
+Info: constrained 'kypd_row[1]' to bel 'X19/Y0/io1'
+Info: constrained 'kypd_row[0]' to bel 'X22/Y0/io1'
+Info: constraining clock net 'clk' to 12.00 MHz
+
+Info: Packing constants..
+Info: Packing IOs..
+Info: kypd_row[3] feeds SB_IO c[3].row_io, removing $nextpnr_ibuf kypd_row[3].
+Info: kypd_row[2] feeds SB_IO c[2].row_io, removing $nextpnr_ibuf kypd_row[2].
+Info: kypd_row[1] feeds SB_IO c[1].row_io, removing $nextpnr_ibuf kypd_row[1].
+Info: kypd_row[0] feeds SB_IO c[0].row_io, removing $nextpnr_ibuf kypd_row[0].
+Info: dvi_clk feeds SB_IO clock_out, removing $nextpnr_obuf dvi_clk.
+Info: kypd_col[3] feeds SB_IO c[3].col_io, removing $nextpnr_iobuf kypd_col[3].
+Info: kypd_col[2] feeds SB_IO c[2].col_io, removing $nextpnr_iobuf kypd_col[2].
+Info: kypd_col[1] feeds SB_IO c[1].col_io, removing $nextpnr_iobuf kypd_col[1].
+Info: kypd_col[0] feeds SB_IO c[0].col_io, removing $nextpnr_iobuf kypd_col[0].
+Info: Packing LUT-FFs..
+Info:     2796 LCs used as LUT4 only
+Info:      954 LCs used as LUT4 and DFF
+Info: Packing non-LUT FFs..
+Info:      345 LCs used as DFF only
+Info: Packing carries..
+Info:      338 LCs used as CARRY only
+Info: Packing indirect carry+LUT pairs...
+Info:       21 LUTs merged into carry LCs
+Info: Packing RAMs..
+Info: Placing PLLs..
+Info:   constrained PLL 'pll' to X12/Y31/pll_3
+Info: Packing special functions..
+Info: Packing PLLs..
+Info:     Input frequency of PLL 'pll' is constrained to 12.0 MHz
+Info:     VCO frequency of PLL 'pll' is constrained to 804.5 MHz
+Info:     Derived frequency constraint of 12.0 MHz for net cpu_clk
+Info:     Derived frequency constraint of 25.1 MHz for net pix_clk
+Info:   PLL 'pll' has LOCK output, need to pass all outputs via LUT
+Info:   constrained 'locked_SB_LUT4_I3_LC' to X1/Y30/lc0
+Info: Promoting globals..
+Info: promoting rst_sync_SB_LUT4_I2_O[1] [reset] (fanout 445)
+Info: promoting dut.acc.start_SB_LUT4_I2_O[1] [reset] (fanout 297)
+Info: promoting dut.cpu.instr_lw_SB_LUT4_I1_1_O[2] [cen] (fanout 62)
+Info: promoting dut.cpu.decoder_pseudo_trigger_SB_LUT4_I3_O[0] [cen] (fanout 45)
+Info: promoting dut.acc.start_SB_LUT4_I3_O_SB_LUT4_I2_O [cen] (fanout 41)
+Info: Constraining chains...
+Info:       46 LCs used to legalise carry chains.
+Info: Checksum: 0xb70deb40
+
+Info: Device utilisation:
+Info: 	         ICESTORM_LC:    4460/   5280    84%
+Info: 	        ICESTORM_RAM:      30/     30   100%
+Info: 	               SB_IO:      30/     39    76%
+Info: 	               SB_GB:       7/      8    87%
+Info: 	        ICESTORM_PLL:       1/      1   100%
+Info: 	         SB_WARMBOOT:       0/      1     0%
+Info: 	        ICESTORM_DSP:       8/      8   100%
+Info: 	      ICESTORM_HFOSC:       0/      1     0%
+Info: 	      ICESTORM_LFOSC:       0/      1     0%
+Info: 	              SB_I2C:       0/      2     0%
+Info: 	              SB_SPI:       0/      2     0%
+Info: 	              IO_I3C:       0/      2     0%
+Info: 	         SB_LEDDA_IP:       0/      1     0%
+Info: 	         SB_RGBA_DRV:       0/      1     0%
+Info: 	      ICESTORM_SPRAM:       0/      4     0%
+
+Info: Placed 34 cells based on constraints.
+Info: Creating initial analytic placement for 3428 cells, random placement wirelen = 110769.
+Info:     at initial placer iter 0, wirelen = 1709
+Info:     at initial placer iter 1, wirelen = 1597
+Info:     at initial placer iter 2, wirelen = 1694
+Info:     at initial placer iter 3, wirelen = 1614
+Info: Running main analytical placer, max placement attempts per cell = 2571912.
+Info:     at iteration #1, type ALL: wirelen solved = 1649, spread = 39721, legal = 44562; time = 0.23s
+Info:     at iteration #2, type ALL: wirelen solved = 2412, spread = 35933, legal = 41720; time = 0.24s
+Info:     at iteration #3, type ALL: wirelen solved = 2891, spread = 32423, legal = 38575; time = 0.26s
+Info:     at iteration #4, type ALL: wirelen solved = 3868, spread = 32138, legal = 39000; time = 0.23s
+Info:     at iteration #5, type ALL: wirelen solved = 4216, spread = 30691, legal = 38667; time = 0.23s
+Info:     at iteration #6, type ALL: wirelen solved = 4804, spread = 29582, legal = 37427; time = 0.23s
+Info:     at iteration #7, type ALL: wirelen solved = 5304, spread = 29041, legal = 35969; time = 0.22s
+Info:     at iteration #8, type ALL: wirelen solved = 6043, spread = 28725, legal = 35991; time = 0.23s
+Info:     at iteration #9, type ALL: wirelen solved = 6540, spread = 29084, legal = 35859; time = 0.25s
+Info:     at iteration #10, type ALL: wirelen solved = 7094, spread = 29284, legal = 35507; time = 0.24s
+Info:     at iteration #11, type ALL: wirelen solved = 7908, spread = 29228, legal = 35719; time = 0.22s
+Info:     at iteration #12, type ALL: wirelen solved = 8234, spread = 29053, legal = 35761; time = 0.23s
+Info:     at iteration #13, type ALL: wirelen solved = 8621, spread = 29501, legal = 36433; time = 0.22s
+Info:     at iteration #14, type ALL: wirelen solved = 9432, spread = 29211, legal = 34595; time = 0.23s
+Info:     at iteration #15, type ALL: wirelen solved = 10057, spread = 28984, legal = 35289; time = 0.27s
+Info:     at iteration #16, type ALL: wirelen solved = 10521, spread = 28876, legal = 34701; time = 0.22s
+Info:     at iteration #17, type ALL: wirelen solved = 10970, spread = 28517, legal = 34380; time = 0.22s
+Info:     at iteration #18, type ALL: wirelen solved = 11704, spread = 28348, legal = 35084; time = 0.22s
+Info:     at iteration #19, type ALL: wirelen solved = 12246, spread = 27641, legal = 34174; time = 0.22s
+Info:     at iteration #20, type ALL: wirelen solved = 12420, spread = 27383, legal = 33577; time = 0.22s
+Info:     at iteration #21, type ALL: wirelen solved = 12667, spread = 27366, legal = 34805; time = 0.23s
+Info:     at iteration #22, type ALL: wirelen solved = 13399, spread = 27003, legal = 33410; time = 0.17s
+Info:     at iteration #23, type ALL: wirelen solved = 13400, spread = 26814, legal = 33471; time = 0.23s
+Info:     at iteration #24, type ALL: wirelen solved = 13627, spread = 26693, legal = 32767; time = 0.22s
+Info:     at iteration #25, type ALL: wirelen solved = 13950, spread = 27226, legal = 32973; time = 0.22s
+Info:     at iteration #26, type ALL: wirelen solved = 14123, spread = 26226, legal = 32365; time = 0.22s
+Info:     at iteration #27, type ALL: wirelen solved = 14281, spread = 26944, legal = 33308; time = 0.22s
+Info:     at iteration #28, type ALL: wirelen solved = 14373, spread = 26441, legal = 33392; time = 0.22s
+Info:     at iteration #29, type ALL: wirelen solved = 14841, spread = 26414, legal = 33032; time = 0.22s
+Info:     at iteration #30, type ALL: wirelen solved = 14823, spread = 26794, legal = 32271; time = 0.22s
+Info:     at iteration #31, type ALL: wirelen solved = 15250, spread = 26570, legal = 32771; time = 0.22s
+Info:     at iteration #32, type ALL: wirelen solved = 15501, spread = 26574, legal = 32439; time = 0.22s
+Info:     at iteration #33, type ALL: wirelen solved = 15431, spread = 26119, legal = 31452; time = 0.23s
+Info:     at iteration #34, type ALL: wirelen solved = 15935, spread = 26091, legal = 32016; time = 0.22s
+Info:     at iteration #35, type ALL: wirelen solved = 15992, spread = 26158, legal = 31925; time = 0.22s
+Info:     at iteration #36, type ALL: wirelen solved = 16309, spread = 26280, legal = 31034; time = 0.13s
+Info:     at iteration #37, type ALL: wirelen solved = 16382, spread = 25961, legal = 32254; time = 0.22s
+Info:     at iteration #38, type ALL: wirelen solved = 16182, spread = 26074, legal = 32717; time = 0.22s
+Info:     at iteration #39, type ALL: wirelen solved = 16800, spread = 25848, legal = 32030; time = 0.22s
+Info:     at iteration #40, type ALL: wirelen solved = 16316, spread = 25790, legal = 31424; time = 0.22s
+Info:     at iteration #41, type ALL: wirelen solved = 16373, spread = 25612, legal = 32052; time = 0.22s
+Info: HeAP Placer Time: 9.65s
+Info:   of which solving equations: 1.08s
+Info:   of which spreading cells: 0.20s
+Info:   of which strict legalisation: 7.97s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 2159, wirelen = 31034
+Info:   at iteration #5: temp = 0.000000, timing cost = 2325, wirelen = 26096
+Info:   at iteration #10: temp = 0.000000, timing cost = 2241, wirelen = 24883
+Info:   at iteration #15: temp = 0.000000, timing cost = 2158, wirelen = 24307
+Info:   at iteration #20: temp = 0.000000, timing cost = 2069, wirelen = 24047
+Info:   at iteration #24: temp = 0.000000, timing cost = 2062, wirelen = 23985 
+Info: SA placement time 1.39s
+
+Info: Max frequency for clock 'pix_clk': 27.02 MHz (PASS at 25.14 MHz)
+Info: Max frequency for clock 'cpu_clk': 26.63 MHz (PASS at 12.00 MHz)
+
+Info: Max delay <async>         -> posedge cpu_clk: 4.01 ns
+Info: Max delay posedge cpu_clk -> <async>        : 16.98 ns
+Info: Max delay posedge pix_clk -> <async>        : 8.09 ns
+Info: Max delay posedge pix_clk -> posedge cpu_clk: 4.39 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 24 endpoint(s)
+Info:          + represents [1,24) endpoint(s)
+Info: [  2770,   6649) |+
+Info: [  6649,  10528) | 
+Info: [ 10528,  14407) | 
+Info: [ 14407,  18286) | 
+Info: [ 18286,  22165) | 
+Info: [ 22165,  26044) |+
+Info: [ 26044,  29923) |*+
+Info: [ 29923,  33802) |*+
+Info: [ 33802,  37681) |**+
+Info: [ 37681,  41560) | 
+Info: [ 41560,  45439) | 
+Info: [ 45439,  49318) |**+
+Info: [ 49318,  53197) |****+
+Info: [ 53197,  57076) |***********+
+Info: [ 57076,  60955) |*********************************************+
+Info: [ 60955,  64834) |************************+
+Info: [ 64834,  68713) |*******************************+
+Info: [ 68713,  72592) |*************************+
+Info: [ 72592,  76471) |*****************************************+
+Info: [ 76471,  80350) |************************************************************ 
+Info: Checksum: 0xa3c664c9
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 16136 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |       70        929 |   70   929 |     15234|       0.54       0.54|
+Info:       2000 |      168       1831 |   98   902 |     14409|       0.14       0.67|
+Info:       3000 |      323       2676 |  155   845 |     13703|       0.13       0.80|
+Info:       4000 |      499       3500 |  176   824 |     12978|       0.26       1.06|
+Info:       5000 |      693       4306 |  194   806 |     12332|       0.17       1.24|
+Info:       6000 |      984       5015 |  291   709 |     11798|       0.14       1.37|
+Info:       7000 |     1375       5624 |  391   609 |     11416|       0.12       1.49|
+Info:       8000 |     1737       6261 |  362   637 |     11049|       0.13       1.62|
+Info:       9000 |     2123       6874 |  386   613 |     10782|       0.14       1.76|
+Info:      10000 |     2712       7285 |  589   411 |     10626|       0.12       1.88|
+Info:      11000 |     3193       7776 |  481   491 |     10439|       0.16       2.04|
+Info:      12000 |     3658       8286 |  465   510 |     10121|       0.13       2.17|
+Info:      13000 |     4129       8790 |  471   504 |      9819|       0.13       2.30|
+Info:      14000 |     4515       9381 |  386   591 |      9403|       0.13       2.43|
+Info:      15000 |     4945       9945 |  430   564 |      9169|       0.14       2.57|
+Info:      16000 |     5275      10603 |  330   658 |      8773|       0.15       2.72|
+Info:      17000 |     5639      11224 |  364   621 |      8531|       0.15       2.87|
+Info:      18000 |     6057      11755 |  418   531 |      8259|       0.14       3.01|
+Info:      19000 |     6461      12290 |  404   535 |      7980|       0.20       3.21|
+Info:      20000 |     6980      12771 |  519   481 |      7910|       0.15       3.36|
+Info:      21000 |     7317      13382 |  337   611 |      7496|       0.15       3.52|
+Info:      22000 |     7719      13980 |  402   598 |      7202|       0.16       3.68|
+Info:      23000 |     8161      14538 |  442   558 |      7103|       0.18       3.86|
+Info:      24000 |     8600      15073 |  439   535 |      6817|       0.15       4.01|
+Info:      25000 |     9020      15602 |  420   529 |      6585|       0.17       4.19|
+Info:      26000 |     9372      16200 |  352   598 |      6272|       0.17       4.36|
+Info:      27000 |     9802      16765 |  430   565 |      6129|       0.17       4.53|
+Info:      28000 |    10238      17307 |  436   542 |      5946|       0.19       4.73|
+Info:      29000 |    10709      17813 |  471   506 |      5791|       0.16       4.88|
+Info:      30000 |    11185      18330 |  476   517 |      5677|       0.18       5.06|
+Info:      31000 |    11680      18835 |  495   505 |      5596|       0.21       5.27|
+Info:      32000 |    12075      19434 |  395   599 |      5314|       0.20       5.47|
+Info:      33000 |    12523      19986 |  448   552 |      5224|       0.20       5.67|
+Info:      34000 |    12958      20551 |  435   565 |      5107|       0.23       5.91|
+Info:      35000 |    13512      20997 |  554   446 |      5093|       0.23       6.13|
+Info:      36000 |    14062      21447 |  550   450 |      5001|       0.22       6.35|
+Info:      37000 |    14497      21985 |  435   538 |      4896|       0.23       6.58|
+Info:      38000 |    15042      22440 |  545   455 |      4803|       0.19       6.77|
+Info:      39000 |    15552      22930 |  510   490 |      4692|       0.21       6.98|
+Info:      40000 |    16126      23356 |  574   426 |      4619|       0.24       7.22|
+Info:      41000 |    16636      23811 |  510   455 |      4397|       0.20       7.42|
+Info:      42000 |    17139      24281 |  503   470 |      4320|       0.22       7.64|
+Info:      43000 |    17647      24744 |  508   463 |      4205|       0.19       7.83|
+Info:      44000 |    18079      25260 |  432   516 |      4071|       0.16       7.99|
+Info:      45000 |    18556      25725 |  477   465 |      3842|       0.20       8.19|
+Info:      46000 |    19046      26158 |  490   433 |      3660|       0.20       8.39|
+Info:      47000 |    19531      26673 |  485   515 |      3504|       0.20       8.59|
+Info:      48000 |    20038      27166 |  507   493 |      3435|       0.25       8.84|
+Info:      49000 |    20548      27649 |  510   483 |      3315|       0.24       9.09|
+Info:      50000 |    21086      28111 |  538   462 |      3248|       0.27       9.35|
+Info:      51000 |    21659      28538 |  573   427 |      3183|       0.27       9.62|
+Info:      52000 |    22193      29004 |  534   466 |      3132|       0.26       9.88|
+Info:      53000 |    22744      29453 |  551   449 |      3035|       0.24      10.13|
+Info:      54000 |    23286      29911 |  542   458 |      2909|       0.20      10.33|
+Info:      55000 |    23839      30338 |  553   427 |      2793|       0.24      10.57|
+Info:      56000 |    24345      30830 |  506   492 |      2682|       0.17      10.74|
+Info:      57000 |    24814      31361 |  469   531 |      2602|       0.17      10.91|
+Info:      58000 |    25333      31829 |  519   468 |      2459|       0.20      11.12|
+Info:      59000 |    25894      32268 |  561   439 |      2448|       0.24      11.35|
+Info:      60000 |    26408      32730 |  514   462 |      2298|       0.24      11.60|
+Info:      61000 |    26964      33174 |  556   444 |      2242|       0.25      11.84|
+Info:      62000 |    27542      33596 |  578   422 |      2248|       0.18      12.02|
+Info:      63000 |    28098      34040 |  556   444 |      2211|       0.31      12.33|
+Info:      64000 |    28617      34521 |  519   481 |      2182|       0.25      12.58|
+Info:      65000 |    29122      35007 |  505   486 |      1996|       0.20      12.78|
+Info:      66000 |    29632      35483 |  510   476 |      1788|       0.16      12.95|
+Info:      67000 |    30155      35946 |  523   463 |      1609|       0.20      13.14|
+Info:      68000 |    30529      36546 |  374   600 |      1171|       0.13      13.27|
+Info:      69000 |    31005      37069 |  476   523 |       926|       0.16      13.43|
+Info:      70000 |    31541      37533 |  536   464 |       794|       0.21      13.65|
+Info:      71000 |    32003      38071 |  462   538 |       586|       0.24      13.89|
+Info:      72000 |    32530      38542 |  527   471 |       438|       0.21      14.10|
+Info:      73000 |    33052      39019 |  522   477 |       250|       0.27      14.37|
+Info:      74000 |    33560      39511 |  508   492 |       100|       0.37      14.73|
+Info:      75000 |    34149      39922 |  589   411 |        75|       0.36      15.09|
+Info:      75745 |    34572      40245 |  423   323 |         0|       0.23      15.32|
+Info: Routing complete.
+Info: Router1 time 15.32s
+Info: Checksum: 0x16aa85af
+
+Info: Critical path report for clock 'pix_clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  1.18  1.18 Source video.text.0.0_RAM.RDATA_1
+Info:    routing  2.41  3.59 Net video.ch[0] (6,27) -> (5,26)
+Info:                          Sink video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_O_I0_SB_LUT4_O_1_I2_SB_LUT4_O_I2_SB_LUT4_I2_1_O_SB_LUT4_O_I1_SB_LUT4_O_LC.I3
+Info:                          Defined in:
+Info:                               /opt/homebrew/bin/../share/yosys/ice40/brams_map.v:22.13-22.18
+Info:      logic  0.87  4.46 Source video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_O_I0_SB_LUT4_O_1_I2_SB_LUT4_O_I2_SB_LUT4_I2_1_O_SB_LUT4_O_I1_SB_LUT4_O_LC.O
+Info:    routing  3.60  8.06 Net video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_1_I1_SB_LUT4_O_I2_SB_LUT4_O_1_I1_SB_LUT4_O_2_I2_SB_LUT4_O_I1_SB_LUT4_O_1_I2[0] (5,26) -> (3,20)
+Info:                          Sink video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_O_1_I1_SB_LUT4_O_1_I1_SB_LUT4_O_2_I1_SB_LUT4_O_1_I2_SB_LUT4_O_I1_SB_LUT4_O_LC.I2
+Info:                          Defined in:
+Info:                               /opt/homebrew/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  1.21  9.27 Source video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_O_1_I1_SB_LUT4_O_1_I1_SB_LUT4_O_2_I1_SB_LUT4_O_1_I2_SB_LUT4_O_I1_SB_LUT4_O_LC.O
+Info:    routing  1.76  11.03 Net video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_O_1_I1_SB_LUT4_O_1_I1_SB_LUT4_O_2_I1_SB_LUT4_O_1_I2_SB_LUT4_O_I1[1] (3,20) -> (2,20)
+Info:                          Sink video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_O_1_I1_SB_LUT4_O_1_I1_SB_LUT4_O_2_I1_SB_LUT4_O_1_I2_SB_LUT4_O_I1_SB_LUT4_I1_LC.I1
+Info:                          Defined in:
+Info:                               /opt/homebrew/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  1.23  12.26 Source video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_O_1_I1_SB_LUT4_O_1_I1_SB_LUT4_O_2_I1_SB_LUT4_O_1_I2_SB_LUT4_O_I1_SB_LUT4_I1_LC.O
+Info:    routing  1.76  14.02 Net video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_1_I1_SB_LUT4_O_1_I2_SB_LUT4_O_I2_SB_LUT4_O_I1_SB_LUT4_O_2_I2_SB_LUT4_O_1_I2[3] (2,20) -> (2,21)
+Info:                          Sink video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_O_1_I1_SB_LUT4_O_1_I1_SB_LUT4_O_2_I1_SB_LUT4_O_1_I2_SB_LUT4_O_I1_SB_LUT4_I1_O_SB_LUT4_I0_LC.I0
+Info:                          Defined in:
+Info:                               /opt/homebrew/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  1.28  15.30 Source video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_O_1_I1_SB_LUT4_O_1_I1_SB_LUT4_O_2_I1_SB_LUT4_O_1_I2_SB_LUT4_O_I1_SB_LUT4_I1_O_SB_LUT4_I0_LC.O
+Info:    routing  1.76  17.06 Net video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_O_1_I1_SB_LUT4_O_1_I1_SB_LUT4_O_2_I1_SB_LUT4_O_1_I2_SB_LUT4_O_I1_SB_LUT4_I1_O_SB_LUT4_I0_O[2] (2,21) -> (2,22)
+Info:                          Sink video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_O_I0_SB_LUT4_O_1_I2_SB_LUT4_O_I2_SB_LUT4_I3_O_SB_LUT4_I3_O_SB_LUT4_I2_O_SB_LUT4_O_1_LC.I3
+Info:                          Defined in:
+Info:                               /opt/homebrew/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.87  17.94 Source video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_O_I0_SB_LUT4_O_1_I2_SB_LUT4_O_I2_SB_LUT4_I3_O_SB_LUT4_I3_O_SB_LUT4_I2_O_SB_LUT4_O_1_LC.O
+Info:    routing  2.41  20.35 Net video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_O_I0_SB_LUT4_O_1_I2_SB_LUT4_O_I2_SB_LUT4_I3_O_SB_LUT4_I3_O_SB_LUT4_I2_O[1] (2,22) -> (2,24)
+Info:                          Sink video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_O_1_I1_SB_LUT4_O_2_I2_SB_LUT4_O_I2_SB_LUT4_O_LC.I1
+Info:                          Defined in:
+Info:                               /opt/homebrew/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  1.23  21.58 Source video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_O_1_I1_SB_LUT4_O_2_I2_SB_LUT4_O_I2_SB_LUT4_O_LC.O
+Info:    routing  1.76  23.34 Net video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_O_1_I1_SB_LUT4_O_2_I2_SB_LUT4_O_I2[2] (2,24) -> (2,25)
+Info:                          Sink video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_O_1_I1_SB_LUT4_O_2_I2_SB_LUT4_O_LC.I2
+Info:                          Defined in:
+Info:                               /opt/homebrew/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  1.21  24.54 Source video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_O_1_I1_SB_LUT4_O_2_I2_SB_LUT4_O_LC.O
+Info:    routing  1.76  26.31 Net video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_O_1_I1_SB_LUT4_O_2_I2[1] (2,25) -> (2,25)
+Info:                          Sink video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_O_1_I1_SB_LUT4_O_2_LC.I2
+Info:                          Defined in:
+Info:                               /opt/homebrew/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  1.21  27.51 Source video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_O_1_I1_SB_LUT4_O_2_LC.O
+Info:    routing  1.76  29.27 Net video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_O_1_I1[3] (2,25) -> (3,25)
+Info:                          Sink video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_O_1_LC.I3
+Info:                          Defined in:
+Info:                               /opt/homebrew/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.87  30.15 Source video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2_SB_LUT4_O_1_LC.O
+Info:    routing  2.41  32.55 Net video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_I2[2] (3,25) -> (4,28)
+Info:                          Sink video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_LC.I3
+Info:                          Defined in:
+Info:                               /opt/homebrew/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.87  33.43 Source video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2_SB_LUT4_O_LC.O
+Info:    routing  1.76  35.19 Net video.red_SB_DFFSR_Q_D_SB_LUT4_O_I2[0] (4,28) -> (5,28)
+Info:                          Sink video.blue_SB_DFFSR_Q_1_D_SB_LUT4_O_LC.I2
+Info:                          Defined in:
+Info:                               /opt/homebrew/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      setup  1.15  36.34 Source video.blue_SB_DFFSR_Q_1_D_SB_LUT4_O_LC.I2
+Info: 13.19 ns logic, 23.15 ns routing
+
+Info: Critical path report for clock 'cpu_clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  1.39  1.39 Source dut.cpu.mem_addr_SB_DFFE_Q_D_SB_LUT4_O_LC.O
+Info:    routing  1.76  3.15 Net io_raddr[31] (15,20) -> (14,20)
+Info:                          Sink dut.ram_data_SB_DFFESR_Q_29_D_SB_LUT4_O_I1_SB_LUT4_O_2_I0_SB_LUT4_O_1_I1_SB_LUT4_O_LC.I0
+Info:                          Defined in:
+Info:                               board/top_display.v:40.36-40.44
+Info:      logic  1.28  4.43 Source dut.ram_data_SB_DFFESR_Q_29_D_SB_LUT4_O_I1_SB_LUT4_O_2_I0_SB_LUT4_O_1_I1_SB_LUT4_O_LC.O
+Info:    routing  1.76  6.20 Net dut.ram_data_SB_DFFESR_Q_29_D_SB_LUT4_O_I1_SB_LUT4_O_2_I0_SB_LUT4_O_1_I1[0] (14,20) -> (14,19)
+Info:                          Sink dut.ram_data_SB_DFFESR_Q_29_D_SB_LUT4_O_I1_SB_LUT4_O_2_I0_SB_LUT4_O_1_LC.I1
+Info:                          Defined in:
+Info:                               /opt/homebrew/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  1.23  7.43 Source dut.ram_data_SB_DFFESR_Q_29_D_SB_LUT4_O_I1_SB_LUT4_O_2_I0_SB_LUT4_O_1_LC.O
+Info:    routing  2.95  10.38 Net dut.ram_data_SB_DFFESR_Q_29_D_SB_LUT4_O_I1_SB_LUT4_O_2_I0[3] (14,19) -> (14,15)
+Info:                          Sink dut.ram_data_SB_DFFESR_Q_29_D_SB_LUT4_O_I1_SB_LUT4_O_2_I0_SB_LUT4_I2_LC.I3
+Info:                          Defined in:
+Info:                               /opt/homebrew/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.87  11.25 Source dut.ram_data_SB_DFFESR_Q_29_D_SB_LUT4_O_I1_SB_LUT4_O_2_I0_SB_LUT4_I2_LC.O
+Info:    routing  3.60  14.85 Net dut.ram_data_SB_DFFESR_Q_29_D_SB_LUT4_O_I1_SB_LUT4_O_2_I0_SB_LUT4_I2_O[3] (14,15) -> (12,8)
+Info:                          Sink dut.cpu.mem_xfer_SB_LUT4_O_LC.I3
+Info:                          Defined in:
+Info:                               /opt/homebrew/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.87  15.73 Source dut.cpu.mem_xfer_SB_LUT4_O_LC.O
+Info:    routing  1.76  17.49 Net dut.cpu.mem_rdata_q_SB_DFFE_Q_12_D[1] (12,8) -> (13,7)
+Info:                          Sink dut.cpu.mem_do_rinst_SB_LUT4_I1_1_I3_SB_LUT4_O_LC.I3
+Info:                          Defined in:
+Info:                               /opt/homebrew/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.87  18.36 Source dut.cpu.mem_do_rinst_SB_LUT4_I1_1_I3_SB_LUT4_O_LC.O
+Info:    routing  1.76  20.12 Net dut.cpu.mem_do_rinst_SB_LUT4_I1_1_I3[3] (13,7) -> (13,8)
+Info:                          Sink dut.cpu.mem_do_rinst_SB_LUT4_I1_1_LC.I3
+Info:                          Defined in:
+Info:                               /opt/homebrew/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.87  21.00 Source dut.cpu.mem_do_rinst_SB_LUT4_I1_1_LC.O
+Info:    routing  5.45  26.45 Net rst_sync_SB_LUT4_I2_O[2] (13,8) -> (13,28)
+Info:                          Sink dut.cpu.mem_do_prefetch_SB_LUT4_I2_LC.I3
+Info:                          Defined in:
+Info:                               /opt/homebrew/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.87  27.33 Source dut.cpu.mem_do_prefetch_SB_LUT4_I2_LC.O
+Info:    routing  1.76  29.09 Net dut.cpu.instr_lw_SB_LUT4_I1_O_SB_LUT4_O_I3_SB_LUT4_O_I3[2] (13,28) -> (14,27)
+Info:                          Sink dut.cpu.instr_sw_SB_LUT4_I0_LC.I3
+Info:                          Defined in:
+Info:                               /opt/homebrew/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.87  29.96 Source dut.cpu.instr_sw_SB_LUT4_I0_LC.O
+Info:    routing  1.76  31.72 Net dut.cpu.instr_sw_SB_LUT4_I0_O[3] (14,27) -> (13,27)
+Info:                          Sink dut.cpu.instr_sw_SB_LUT4_I0_O_SB_LUT4_I3_LC.I3
+Info:                          Defined in:
+Info:                               /opt/homebrew/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.87  32.60 Source dut.cpu.instr_sw_SB_LUT4_I0_O_SB_LUT4_I3_LC.O
+Info:    routing  1.76  34.36 Net dut.cpu.instr_lw_SB_LUT4_I1_I2[2] (13,27) -> (13,28)
+Info:                          Sink dut.cpu.instr_lw_SB_LUT4_I1_LC.I2
+Info:                          Defined in:
+Info:                               /opt/homebrew/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  1.21  35.56 Source dut.cpu.instr_lw_SB_LUT4_I1_LC.O
+Info:    routing  1.76  37.32 Net dut.cpu.instr_lw_SB_LUT4_I1_O[2] (13,28) -> (14,29)
+Info:                          Sink dut.cpu.mem_wordsize_SB_DFF_Q_2_D_SB_LUT4_O_LC.I2
+Info:                          Defined in:
+Info:                               /opt/homebrew/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      setup  1.15  38.48 Source dut.cpu.mem_wordsize_SB_DFF_Q_2_D_SB_LUT4_O_LC.I2
+Info: 12.38 ns logic, 26.09 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> 'posedge cpu_clk':
+Info:       type curr  total name
+Info:     source  0.00  0.00 Source c[3].row_io.D_IN_0
+Info:    routing  4.43  4.43 Net row_in[3] (18,31) -> (23,24)
+Info:                          Sink keys.r1_SB_DFF_Q_DFFLC.I0
+Info:                          Defined in:
+Info:                               board/top_display.v:47.20-47.26
+Info:      setup  1.23  5.67 Source keys.r1_SB_DFF_Q_DFFLC.I0
+Info: 1.23 ns logic, 4.43 ns routing
+
+Info: Critical path report for cross-domain path 'posedge cpu_clk' -> '<async>':
+Info:       type curr  total name
+Info:   clk-to-q  1.39  1.39 Source keys.state_SB_DFFESR_Q_13_DFFLC.O
+Info:    routing  3.60  4.99 Net key_state[2] (21,5) -> (17,4)
+Info:                          Sink led_r_n_SB_LUT4_O_I2_SB_LUT4_O_1_I2_SB_LUT4_O_1_I3_SB_LUT4_O_LC.I2
+Info:                          Defined in:
+Info:                               board/keypad.v:7.20-7.25
+Info:      logic  1.21  6.20 Source led_r_n_SB_LUT4_O_I2_SB_LUT4_O_1_I2_SB_LUT4_O_1_I3_SB_LUT4_O_LC.O
+Info:    routing  1.76  7.96 Net led_r_n_SB_LUT4_O_I2_SB_LUT4_O_1_I2_SB_LUT4_O_1_I3[2] (17,4) -> (17,4)
+Info:                          Sink led_r_n_SB_LUT4_O_I2_SB_LUT4_O_1_I2_SB_LUT4_O_1_LC.I3
+Info:                          Defined in:
+Info:                               /opt/homebrew/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.87  8.83 Source led_r_n_SB_LUT4_O_I2_SB_LUT4_O_1_I2_SB_LUT4_O_1_LC.O
+Info:    routing  1.76  10.59 Net led_r_n_SB_LUT4_O_I2_SB_LUT4_O_1_I2[3] (17,4) -> (17,5)
+Info:                          Sink led_r_n_SB_LUT4_O_I2_SB_LUT4_O_1_LC.I3
+Info:                          Defined in:
+Info:                               /opt/homebrew/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.87  11.47 Source led_r_n_SB_LUT4_O_I2_SB_LUT4_O_1_LC.O
+Info:    routing  1.76  13.23 Net led_r_n_SB_LUT4_O_I2[3] (17,5) -> (17,5)
+Info:                          Sink led_r_n_SB_LUT4_O_LC.I3
+Info:                          Defined in:
+Info:                               /opt/homebrew/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.87  14.10 Source led_r_n_SB_LUT4_O_LC.O
+Info:    routing  3.06  17.16 Net led_r_n$SB_IO_OUT (17,5) -> (17,0)
+Info:                          Sink led_r_n$sb_io.D_OUT_0
+Info:                          Defined in:
+Info:                               board/top_display.v:14.58-14.65
+Info: 5.22 ns logic, 11.94 ns routing
+
+Info: Critical path report for cross-domain path 'posedge pix_clk' -> '<async>':
+Info:       type curr  total name
+Info:   clk-to-q  1.39  1.39 Source video.blue_SB_DFFSR_Q_D_SB_LUT4_O_LC.O
+Info:    routing  7.60  8.99 Net b[1] (5,28) -> (7,0)
+Info:                          Sink dvi_r[0]$sb_io.D_OUT_0
+Info:                          Defined in:
+Info:                               board/display.v:7.19-7.22
+Info: 1.39 ns logic, 7.60 ns routing
+
+Info: Critical path report for cross-domain path 'posedge pix_clk' -> 'posedge cpu_clk':
+Info:       type curr  total name
+Info:   clk-to-q  1.39  1.39 Source video.frame_toggle_SB_LUT4_I3_LC.O
+Info:    routing  1.76  3.15 Net frame_toggle (11,30) -> (12,30)
+Info:                          Sink frame_sync_SB_DFF_Q_2_DFFLC.I0
+Info:                          Defined in:
+Info:                               board/display.v:8.13-8.25
+Info:      setup  1.23  4.39 Source frame_sync_SB_DFF_Q_2_DFFLC.I0
+Info: 2.62 ns logic, 1.76 ns routing
+
+Info: Max frequency for clock 'pix_clk': 27.51 MHz (PASS at 25.14 MHz)
+Info: Max frequency for clock 'cpu_clk': 25.99 MHz (PASS at 12.00 MHz)
+
+Info: Max delay <async>         -> posedge cpu_clk: 5.67 ns
+Info: Max delay posedge cpu_clk -> <async>        : 17.16 ns
+Info: Max delay posedge pix_clk -> <async>        : 8.99 ns
+Info: Max delay posedge pix_clk -> posedge cpu_clk: 4.39 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 20 endpoint(s)
+Info:          + represents [1,20) endpoint(s)
+Info: [  3432,   7265) |+
+Info: [  7265,  11098) | 
+Info: [ 11098,  14931) | 
+Info: [ 14931,  18764) | 
+Info: [ 18764,  22597) | 
+Info: [ 22597,  26430) |+
+Info: [ 26430,  30263) |*+
+Info: [ 30263,  34096) |***+
+Info: [ 34096,  37929) |*+
+Info: [ 37929,  41762) | 
+Info: [ 41762,  45595) |+
+Info: [ 45595,  49428) |***+
+Info: [ 49428,  53261) |*****+
+Info: [ 53261,  57094) |***************************+
+Info: [ 57094,  60927) |*********************+
+Info: [ 60927,  64760) |********************************************+
+Info: [ 64760,  68593) |********************************************+
+Info: [ 68593,  72426) |********************************+
+Info: [ 72426,  76259) |**********************************************************+
+Info: [ 76259,  80092) |************************************************************ 
+
+Info: Program finished normally.

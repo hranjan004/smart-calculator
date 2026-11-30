@@ -1,0 +1,19 @@
+name: RISC-V INT8 SoC
+on:
+  push:
+    paths: ['soc/**', '.github/workflows/soc.yml']
+  pull_request:
+    paths: ['soc/**', '.github/workflows/soc.yml']
+  workflow_dispatch:
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y iverilog gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf
+      - run: make -C soc test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: soc-evidence
+          path: soc/evidence/

@@ -1,0 +1,58 @@
+{
+  "build": "GPT-2 smart calculator",
+  "resources": {
+    "ICESTORM_LC": "5135/5280",
+    "ICESTORM_RAM": "30/30",
+    "ICESTORM_DSP": "8/8",
+    "ICESTORM_PLL": "1/1",
+    "ICESTORM_SPRAM": "4/4"
+  },
+  "fmax_estimates": [
+    {
+      "clock": "pix_clk",
+      "mhz": 25.13,
+      "result": "FAIL",
+      "target_mhz": 25.14
+    },
+    {
+      "clock": "cpu_clk",
+      "mhz": 25.19,
+      "result": "PASS",
+      "target_mhz": 12.0
+    },
+    {
+      "clock": "pix_clk",
+      "mhz": 25.71,
+      "result": "PASS",
+      "target_mhz": 25.14
+    },
+    {
+      "clock": "cpu_clk",
+      "mhz": 26.04,
+      "result": "PASS",
+      "target_mhz": 12.0
+    }
+  ],
+  "bitstream_sha256": "24a3300b5ff6a25bd3a104babd6a87021086cf512d5475f1b7f957931e66a390",
+  "app_image_sha256": "1b30ba2d7da2b7e14804619531387d3936e70c508f7a439823a9f3beb5322532",
+  "app_image_bytes": 117636,
+  "boot_rom_bytes": 1765,
+  "source_sha256": {
+    "vendor/picorv32/picorv32.v": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622",
+    "rtl/int8_dot.v": "b9e205580e496c019bccf1b3e134e4e221c1e71da19689cf38bad42ec2014f5e",
+    "rtl/accelerator.v": "0d5edc187ade49782651259bee2905de757257818791ef3a46bc47153f52cd25",
+    "rtl/spram128k.v": "db1a49aa7c4ed1ef2bd1b867756ffefb796448ebb14ad5acf0a82a969b77180c",
+    "rtl/soc.v": "18d4292b60a33d319fead512b794c16e68fdeb8ce5112ee75dfaf5063a538577",
+    "board/uart.v": "05e8dea300356e2aae47c70f8606d2e47b4e4cfab20d7ac585f7fdd475a1dc13",
+    "board/font8x8.v": "bcace13fe6bec2fbc00df3b539bd0416826ed20606b4fd417eb9e5cedf56d392",
+    "board/keypad.v": "67be568358b97c1212bd1be2872963c13d0b1dc844b253ae315ecfc8e4161878",
+    "board/display.v": "d1a80274d0a0dd67fa0487f411f666b313f9b82406c0227a2a5cf7eade47e8dd",
+    "board/top_gpt.v": "c17a3bbb98a42f60752fa0bb7e4f3ab56930ed1db4c56822725aaaca64d462a2",
+    "board/icebreaker_gpt.pcf": "f57db66d879e4eaa12913e934bac488039666f04e7e728f100ac63d7a0858ee3",
+    "firmware/gpt/calc.c": "3d05ffe2e7001dd9f6005848c0c9395496707ce1db738103e40bccff7494a423",
+    "firmware/gpt/gpt_infer.c": "f12294c0193b839da37db227aa31d25450b7a945a91bc7b687967ecb39cb3c99",
+    "firmware/gpt/boot.c": "b925b803fa483dea0e3ae15df010dcb0ce76e17eb540a4accb8256343f5dd7f0",
+    "build/gpt/gpt_weights.c": "361ca7a9dcd568ecf5ff290bd09d94363872e0557cdad9354b81c6fa048495c3"
+  },
+  "provenance": "native C test + RTL simulation + Yosys/nextpnr estimates; not a physical measurement"
+}
